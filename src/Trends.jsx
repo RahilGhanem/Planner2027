@@ -116,21 +116,7 @@ export default function Trends({ db }) {
     items.map(([name, ...rest]) => [title + " · " + name, ...rest]),
   );
   const [title, fn, suffix] = flat.find((x) => x[0] === selected) || flat[0];
-  const [year, setYear] = useState(2027);
-  const years = [
-    ...new Set([
-      2027,
-      new Date().getFullYear(),
-      ...[
-        ...Object.keys(db),
-        ...surahs,
-        ...album.map((x) => x.day),
-        ...ids.map((id) => db["when:" + id]),
-      ]
-        .map((s) => Number(s?.match(/(\d{4})-\d\d/)?.[1]))
-        .filter(Boolean),
-    ]),
-  ].sort();
+  const year = 2027;
   const months = Array.from({ length: 12 }, (_, i) =>
     Array.from({ length: new Date(year, i + 1, 0).getDate() }, (_, j) =>
       iso(new Date(year, i, j + 1)),
@@ -148,16 +134,7 @@ export default function Trends({ db }) {
   return (
     <div className="trend">
       <div className="row">
-        <strong>Monthly progress</strong>
-        <select
-          aria-label="Chart year"
-          value={year}
-          onChange={(e) => setYear(Number(e.target.value))}
-        >
-          {years.map((y) => (
-            <option key={y}>{y}</option>
-          ))}
-        </select>
+        <h2>2027 · Monthly progress</h2>{" "}
         <select
           value={title}
           aria-label="Chart metric"
@@ -174,38 +151,57 @@ export default function Trends({ db }) {
           ))}
         </select>
       </div>
-      <div
-        className="columns"
-        role="img"
-        aria-label={
-          title + " by month from January to December: " + values.join(", ")
-        }
-      >
-        {values.map((value, i) => (
-          <div key={i}>
-            <span>{value}</span>
-            <i
-              style={{
-                height: Math.max(2, (82 * value) / peak) + "px",
-                opacity: value ? 1 : 0.28,
-              }}
+      <div className="chartScroll">
+        <svg
+          viewBox="0 0 780 310"
+          role="img"
+          aria-label={title + " January to December " + values.join(", ")}
+        >
+          {[0, 1, 2, 3, 4].map((i) => (
+            <line
+              key={i}
+              x1="25"
+              x2="755"
+              y1={45 + 54 * i}
+              y2={45 + 54 * i}
+              stroke="#d7c9b1"
+              strokeDasharray="4 4"
             />
-            <span>
-              {"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[i]}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="row">
-        <strong>
-          {title.split(" · ").slice(1).join(" · ")} ·{" "}
-          {values.reduce((a, b) => a + b, 0)}
-        </strong>
-        <span>
-          {suffix
-            ? "Weekly checks use the Monday of each week."
-            : "Monthly totals from dated entries"}
-        </span>
+          ))}
+          <polyline
+            points={values
+              .map((v, i) => 38 + i * 64 + "," + (261 - (216 * v) / peak))
+              .join(" ")}
+            fill="none"
+            stroke="#277465"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          {values.map((v, i) => (
+            <g
+              key={i}
+              transform={"translate(" + (38 + i * 64) + " 0)"}
+              textAnchor="middle"
+              fill="#173e36"
+            >
+              <circle
+                cy={261 - (216 * v) / peak}
+                r="6"
+                fill="#b45459"
+                stroke="white"
+                strokeWidth="2"
+              />
+              <text y={244 - (216 * v) / peak}>{v}</text>
+              <text y="295">
+                {
+                  "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[
+                    i
+                  ]
+                }
+              </text>
+            </g>
+          ))}
+        </svg>
       </div>
     </div>
   );

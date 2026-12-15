@@ -20,7 +20,7 @@ const future = [
   "Practice with an instructor",
   "Earn my driving licence",
   "Defend EquiAI",
-  "Graduate in July",
+  "Graduate in July 2027",
   "Publish a peer-reviewed paper",
 ];
 export const sections = [
@@ -166,7 +166,7 @@ export default function Firsts() {
                   }}
                 >
                   <span className="seal" aria-hidden="true">
-                    {db[id] ? "✓" : String(index + 1).padStart(2, "0")}
+                    {db[id] ? "✓" : ""}
                   </span>
                   <Icon index={index} />
                   <span>{text}</span>

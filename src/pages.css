@@ -1,0 +1,119 @@
+main header .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    italic 27px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.brand img {
+  height: 58px;
+}
+main header nav button {
+  font:
+    17px Georgia,
+    serif;
+  padding: 11px 13px;
+}
+main header nav {
+  gap: 2px;
+}
+main header {
+  justify-content: space-between;
+  border-bottom: 3px double #c79255;
+}
+main .months .monthLink {
+  font:
+    italic 26px Georgia,
+    serif;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+main .months:not(.solo) .pin {
+  color: #a4600a;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 0 3px white;
+}
+main .months:not(.solo) .full .pin {
+  color: #ffda74;
+}
+.prayerInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.prayerInputs label {
+  display: grid;
+  background: #f7efde;
+  border-radius: 12px;
+  padding: 12px;
+}
+.prayerInputs select {
+  font: inherit;
+  color: #153f39;
+  background: #fffdf5;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #cbb38c;
+}
+.tableWrap,
+.chartScroll {
+  overflow: auto;
+}
+.prayers table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+.prayers th,
+.prayers td {
+  padding: 11px 6px;
+  border-bottom: 1px solid #dbcaaa;
+}
+.prayers thead {
+  background: #17493f;
+  color: #fff3d5;
+}
+.prayers td:nth-child(2) {
+  color: #136b58;
+  font-weight: bold;
+}
+main > .trend {
+  background: #fffdf6;
+  border: 1px solid #d4b888;
+  padding: 24px;
+}
+.chartScroll svg {
+  display: block;
+  width: 100%;
+  min-width: 590px;
+}
+@media (max-width: 1020px) {
+  main header {
+    justify-content: center;
+  }
+  main header nav {
+    justify-content: center;
+    margin: 0 0 8px;
+  }
+  main header nav button {
+    font-size: 15px;
+    padding: 9px;
+  }
+}
+main .journal label,
+main input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+}
+main .journal label {
+  margin-right: 0;
+  display: flex;
+}
+main .monthHead {
+  scroll-margin-top: 12px;
+}

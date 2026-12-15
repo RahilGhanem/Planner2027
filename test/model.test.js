@@ -31,3 +31,11 @@ test("legacy passages and explicit surah edits", () => {
   db["surah:18"] = "2027-02-01";
   assert.deepEqual(surahDates(db).filter(Boolean), ["2027-02-01"]);
 });
+import { quotes, dailyQuote } from "../src/quotes.js";
+test("one distinct quote for each local day of 2027", () => {
+  assert.equal(quotes.length, 365);
+  assert.equal(
+    new Set(months.flat().map((d) => dailyQuote(dateOf(d)))).size,
+    365,
+  );
+});

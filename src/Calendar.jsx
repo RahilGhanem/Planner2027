@@ -1,5 +1,5 @@
 import { eventLabel } from "./Events";
-import Progress from "./Progress";
+
 import { Landscape, Keepsake } from "./Garden";
 import React from "react";
 import { months, label, dateOf, stats } from "./model";
@@ -13,6 +13,9 @@ export default function Calendar({ db, today, open, showFirsts }) {
   const [choice, select] = React.useState(null);
   const selected = choice ?? current;
   const [solo, setSolo] = React.useState(false);
+  React.useEffect(() => {
+    if (solo) document.querySelector(".monthHead")?.scrollIntoView();
+  }, [solo, selected]);
   const monthName = (i) =>
     dateOf(months[i][0]).toLocaleString("en", { month: "long" });
   const active = months[selected].filter((d) => stats(db, d).done).length;
@@ -27,8 +30,8 @@ export default function Calendar({ db, today, open, showFirsts }) {
     <>
       <section className="hero">
         <small>Rahil’s personal journal · 2027</small>
-        <h1>A year in bloom</h1>
-        <p>One day at a time. Choose a date to begin.</p>
+        <h1>Calendar · 2027</h1>
+        <p>Select a date to add an event. A gold star marks your plans.</p>
         <div className="heroActions">
           <button className="gold" onClick={() => open(today)}>
             Open today →
@@ -39,7 +42,7 @@ export default function Calendar({ db, today, open, showFirsts }) {
         </div>
         <Landscape />
       </section>
-      <Progress {...{ db, today, open, showFirsts }} />
+
       <div className="collection">
         <span>
           Each month grows a flower with your first check. More active days make
@@ -59,9 +62,10 @@ export default function Calendar({ db, today, open, showFirsts }) {
         <div>
           <small>My calendar · 2027</small>
           <h2>
-            {monthName(selected)}{" "}
+            {solo ? monthName(selected) : "Full year"}{" "}
             <span>
-              · {active} active {active === 1 ? "day" : "days"}
+              · {!solo && monthName(selected)} {active} active{" "}
+              {active === 1 ? "day" : "days"}
             </span>
           </h2>
         </div>
@@ -69,7 +73,10 @@ export default function Calendar({ db, today, open, showFirsts }) {
           <select
             aria-label="Featured month"
             value={selected}
-            onChange={(e) => select(Number(e.target.value))}
+            onChange={(e) => {
+              select(Number(e.target.value));
+              setSolo(true);
+            }}
           >
             {months.map((_, i) => (
               <option key={i} value={i}>
@@ -84,7 +91,7 @@ export default function Calendar({ db, today, open, showFirsts }) {
       </div>
       <div className={solo ? "months solo" : "months"}>
         {months
-          .map((_, idx) => (selected + idx) % 12)
+          .map((_, idx) => idx)
           .map((i) => {
             const month = months[i];
             return (
@@ -93,8 +100,13 @@ export default function Calendar({ db, today, open, showFirsts }) {
                 className={selected === i ? "featured" : ""}
                 key={i}
               >
-                <h2>
-                  {dateOf(month[0]).toLocaleString("en", { month: "long" })}
+                <h2
+                  onClick={() => {
+                    select(i);
+                    setSolo(true);
+                  }}
+                >
+                  <button className="monthLink">{monthName(i)}</button>
                   <small>{String(i + 1).padStart(2, "0")}</small>
                 </h2>
                 <div className="dates">
@@ -138,24 +150,25 @@ export default function Calendar({ db, today, open, showFirsts }) {
                                 (events.length > 1
                                   ? " +" + (events.length - 1)
                                   : "")
-                              : "◆"}
+                              : "★"}
                           </span>
                         )}
                       </button>
                     );
                   })}
                 </div>
-                {month.flatMap((d) =>
-                  (db["events:" + d] || []).map((e, k) => (
-                    <button
-                      className="agenda"
-                      key={d + k}
-                      onClick={() => open(d)}
-                    >
-                      {d.slice(-2)} · {eventLabel(e)}
-                    </button>
-                  )),
-                )}
+                {solo &&
+                  month.flatMap((d) =>
+                    (db["events:" + d] || []).map((e, k) => (
+                      <button
+                        className="agenda"
+                        key={d + k}
+                        onClick={() => open(d)}
+                      >
+                        {d.slice(-2)} · {eventLabel(e)}
+                      </button>
+                    )),
+                  )}
               </article>
             );
           })}

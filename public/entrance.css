@@ -1,36 +1,98 @@
-#intro{
- position:fixed;inset:0;z-index:10;background:#0c2828;color:#fff1cd;
- display:grid;align-items:center;isolation:isolate;overflow:auto;
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  text-align: center;
+  color: #ffedc9;
+  background:
+    radial-gradient(ellipse at 50% 35%, #336154dd, #082b2bf7 70%),
+    url("./silk.svg"), #103c38;
 }
-#intro img{position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;object-position:50% 48%;z-index:-3}
-#intro:before,#intro:after{content:"";position:absolute;pointer-events:none}
-#intro:before{inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 40%,#30625159,transparent 39%),linear-gradient(90deg,#0c2828 39%,#0c2828cc 44%,transparent 63%)}
-#intro:after{inset:clamp(10px,2vw,30px);border:1px solid #ffe0a273;outline:1px solid #f1b87755;outline-offset:-6px;border-radius:48px 6px}
-.entry-copy{text-align:center;width:47%;padding:36px 10px;box-sizing:border-box}
-#intro small{font:500 clamp(10px,1vw,15px) system-ui;letter-spacing:.22em;color:#fad490}
-#intro h1{font:normal min(7.5vw,13vh) / 1.05 Georgia,serif;letter-spacing:-.05em;max-width:none;margin:.34em 0}
-#intro em{font-size:.88em;color:#ffc2ab}
-.entry-rule{display:flex;align-items:center;justify-content:center;gap:14px;font-size:25px;color:#ffd293;animation:lantern 1.6s ease-in-out infinite alternate}
-.entry-rule:before,.entry-rule:after{content:"";width:22%;height:1px;background:linear-gradient(90deg,transparent,#edc582);transform-origin:right;animation:unroll 1.55s ease-out}
-.entry-rule:after{background:linear-gradient(90deg,#edc582,transparent);transform-origin:left}
-#intro p{font:italic clamp(16px,1.65vw,24px) Georgia,serif;margin:10px auto 24px}
-#intro button{font:14px system-ui;color:#ffe3ad;border:1px solid #eac48188;border-radius:40px;padding:11px 22px;background:#0c282855;cursor:pointer}
-#intro button:hover{background:#ffeac8;color:#103932}
-@keyframes lantern{to{text-shadow:0 0 18px #ffb948;color:#fff3cc}}
-@keyframes unroll{from{transform:scaleX(0)}}
-@media(max-aspect-ratio: 1/1){
- #intro{align-items:end}
- #intro img{width:100%;height:64%;object-position:50% 53%}
- #intro:before{background:linear-gradient(0deg,#0c2828 36%,transparent 53%)}
- .entry-copy{width:100%;padding:0 16px 5dvh}
- #intro h1{font-size:min(12vw,6.3dvh);margin:.23em auto}
- #intro p{margin:4px auto 12px}
- .entry-rule{line-height:1}
+#intro:before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid #dbb4799c;
+  outline: 1px solid #dbb47966;
+  outline-offset: -6px;
+  border-radius: 55px 6px;
+  pointer-events: none;
 }
-@media(max-height:490px) and (orientation:landscape){
- .entry-copy{padding:20px 4px}
- #intro h1{font-size:12vh;margin:.12em}
- #intro p{margin:4px auto 10px}
- .entry-rule{line-height:1}
+#intro img {
+  width: min(54vw, 34vh, 310px);
+  filter: drop-shadow(0 12px 28px #021b1b99);
+  margin-bottom: 12px;
 }
-@media(prefers-reduced-motion:reduce){.entry-rule,.entry-rule:before,.entry-rule:after{animation:none}}
+.entry-copy {
+  width: min(86%, 610px);
+}
+#intro h1 {
+  font:
+    normal min(11vw, 9vh, 76px) Georgia,
+    serif;
+  margin: 10px auto;
+  letter-spacing: -0.04em;
+  max-width: none;
+}
+#intro em {
+  color: #ffc4af;
+}
+#intro small {
+  font: 11px system-ui;
+  color: #e8c990;
+  letter-spacing: 0.23em;
+}
+.entry-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffd49a;
+}
+.entry-rule:before,
+.entry-rule:after {
+  content: "";
+  width: 20%;
+  height: 1px;
+  background: #d9ad76;
+  animation: unroll 2s ease-out;
+}
+@keyframes unroll {
+  from {
+    transform: scaleX(0);
+  }
+}
+#intro p {
+  font: italic clamp(17px, 2.6vw, 26px)/1.4 Georgia;
+  margin: 14px 0 22px;
+}
+#intro button {
+  padding: 9px 20px;
+  border-radius: 30px;
+  border: 1px solid #dbb47988;
+  color: #ffeacb;
+  background: #102f2f;
+  cursor: pointer;
+}
+@media (max-height: 480px) {
+  #intro {
+    flex-direction: row;
+  }
+  #intro img {
+    width: 22vw;
+  }
+  .entry-copy {
+    width: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-rule:before,
+  .entry-rule:after {
+    animation: none;
+  }
+}

@@ -1,4 +1,3 @@
-import Trends from "./Trends";
 import { surahDates } from "./model";
 import React from "react";
 import { dateOf, iso, stats, groups } from "./model";
@@ -70,7 +69,7 @@ export default function Progress({ db, today, open, showFirsts }) {
           </button>
         ))}
       </div>
-      <Trends db={db} />
+
       <details>
         <summary>
           All my achievements · {(db.album || []).length} memories · {photos}{" "}

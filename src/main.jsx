@@ -1,3 +1,7 @@
+import Prayers from "./Prayers";
+import Trends from "./Trends";
+import Progress from "./Progress";
+import { dailyQuote } from "./quotes";
 import Events from "./Events";
 import Firsts from "./Firsts";
 
@@ -13,6 +17,7 @@ import Memories from "./Memories";
 import Goals from "./Goals";
 import "./style.css";
 import "./vision.css";
+import "./pages.css";
 const tabs = [
   "My day",
   "Quran",
@@ -49,6 +54,12 @@ function App({ initial }) {
     open(iso(d));
   }
   function change(patch) {
+    for (const k of Object.keys(patch))
+      if (
+        /^(optional\d{4}-\d\d-\d\d0|\d{4}-\d\d-\d\dd1[0-4])$/.test(k) &&
+        !("miss:" + k in patch)
+      )
+        patch["miss:" + k] = false;
     setDb((old) => ({ ...old, ...patch }));
     write(patch).catch(() => fail(true));
   }
@@ -63,27 +74,31 @@ function App({ initial }) {
       <main>
         <header>
           <button className="brand" onClick={() => open(null)}>
-            ✿ Rahil’s Apothecary
+            <img src="./diary.webp" alt="" />
+            Rahil Diaries
           </button>
           <nav>
-            <button className={!day ? "active" : ""} onClick={() => open(null)}>
-              Year 2027
-            </button>
-            <button onClick={() => open(today)}>Today</button>
-            <button
-              className={tab === 5 ? "active" : "boardButton"}
-              onClick={showFirsts}
-            >
-              ✦ Firsts
-            </button>
-            <button
-              onClick={() => {
-                if (!day) open(today);
-                go(6);
-              }}
-            >
-              Album
-            </button>
+            {[
+              ["Calendar", 0],
+              ["My goals", 7],
+              ["Today", 1],
+              ["Firsts", 5],
+              ["Charts", 8],
+              ["Prayers", 9],
+              ["Album", 6],
+            ].map(([name, id]) => (
+              <button
+                key={id}
+                className={
+                  (id === 0 ? !day : id === 1 ? day && tab < 5 : tab === id)
+                    ? "active"
+                    : ""
+                }
+                onClick={() => open(id ? today : null, id === 1 ? 0 : id)}
+              >
+                {name}
+              </button>
+            ))}
           </nav>
         </header>
         {error && (
@@ -91,7 +106,20 @@ function App({ initial }) {
             Some changes could not be saved. Export a backup before closing.
           </p>
         )}
-        {!day ? (
+        {tab === 9 ? (
+          <Prayers {...{ db, change, today }} />
+        ) : tab === 8 ? (
+          <Trends db={db} />
+        ) : tab === 7 ? (
+          <>
+            <article className="goalsHead">
+              <small>2027 · My goals</small>
+              <h2>June defence · July graduation</h2>
+              <button onClick={showFirsts}>My Firsts →</button>
+            </article>
+            <Progress {...{ db, today, open, showFirsts }} />
+          </>
+        ) : !day ? (
           <Calendar {...{ db, today, open, showFirsts }} />
         ) : (
           <>
@@ -193,10 +221,11 @@ function App({ initial }) {
 }
 const root = createRoot(document.getElementById("root"));
 const intro = document.getElementById("intro");
+intro.querySelector("p").textContent = "“" + dailyQuote(new Date()) + "”";
 const entrance = new Promise((resolve) => {
   const timer = setTimeout(
     resolve,
-    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600,
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4200,
   );
   intro.querySelector("button").onclick = () => {
     clearTimeout(timer);
