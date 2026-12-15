@@ -9,7 +9,23 @@ export async function restore(file, current) {
   if (planner !== 1 || !db || db.constructor !== Object) throw Error();
   let n = 0;
   for (const [key, v] of Object.entries(db)) {
-    if (key.startsWith("pictures:")) {
+    if (key.startsWith("events:")) {
+      if (
+        !Array.isArray(v) ||
+        !v.every(
+          (e) =>
+            typeof e?.title === "string" &&
+            typeof e.time === "string" &&
+            ["Birthday", "Conference", "Travel", "Defence", "Other"].includes(
+              e.kind,
+            ),
+        )
+      )
+        throw Error();
+    } else if (key.startsWith("surah:")) {
+      if (typeof v !== "string" || (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)))
+        throw Error();
+    } else if (key.startsWith("pictures:")) {
       if (
         !Array.isArray(v) ||
         !v.every(

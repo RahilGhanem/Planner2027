@@ -23,3 +23,11 @@ test("memorization order", () => {
   assert.deepEqual(verses[83], ["Fatir", 35, 1]);
   assert.deepEqual(verses.at(-1), ["Al-Kahf", 18, 110]);
 });
+import { surahDates } from "../src/model.js";
+test("legacy passages and explicit surah edits", () => {
+  const db = { "ayah:2027-01-01": 82, "ayah:2027-01-02": 2 };
+  assert.deepEqual(surahDates(db).filter(Boolean), ["2027-01-02"]);
+  db["surah:36"] = "";
+  db["surah:18"] = "2027-02-01";
+  assert.deepEqual(surahDates(db).filter(Boolean), ["2027-02-01"]);
+});

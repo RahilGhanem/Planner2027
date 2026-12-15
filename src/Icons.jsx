@@ -182,6 +182,27 @@ const drawings = [
     />
     {lines("M47 80L91 28")}
   </>,
+  <g>
+    <path fill="#6396a8" d="M6 83L46 23L63 46L80 18L115 83Z" />
+    <path
+      fill="white"
+      d="M26 53L46 23L59 41L48 38L43 47L37 43ZM61 49L80 18L99 53L83 44L77 51L71 45Z"
+    />
+    <path fill="#fff" d="M5 80Q39 67 66 80T115 79L103 94H18Z" />
+    <path fill={jade} d="M32 40L20 60H26L14 76H49L37 60H43Z" />
+    <g fill="white" stroke="#90bcca" strokeWidth="1">
+      {[12, 31, 57, 70, 95, 107].map((x, i) => (
+        <circle
+          className="snowflake"
+          key={i}
+          cx={x}
+          cy={10 + (i % 3) * 9}
+          r="3"
+          style={{ animationDelay: -i * 0.6 + "s" }}
+        />
+      ))}
+    </g>
+  </g>,
 ];
 export default function Icon({ index }) {
   return (

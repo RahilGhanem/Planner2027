@@ -10,6 +10,7 @@ const first = [
   "Try something outside Algeria",
   "Attend a hackathon",
   "Speak at a conference",
+  "Visit a place covered in snow",
 ];
 const future = [
   "Prepare a remote-work CV and portfolio",
@@ -143,8 +144,8 @@ export default function Firsts() {
         <small>2027 · Vision board</small>
         <h1>My firsts</h1>
         <p>Tap to celebrate a First. Tap again to revisit your story.</p>
-        <strong aria-live="polite">{count} of 17 collected</strong>{" "}
-        <progress max="17" value={count} />
+        <strong aria-live="polite">{count} of 18 collected</strong>{" "}
+        <progress max="18" value={count} />
       </div>
       {sections.map(([key, title, items]) => (
         <section key={key}>
@@ -152,7 +153,7 @@ export default function Firsts() {
           <div className="tiles">
             {items.map((text, i) => {
               const id = key + i,
-                index = i + (key === "first" ? 0 : 8);
+                index = key === "first" ? (i === 8 ? 17 : i) : i + 8;
               return (
                 <button
                   className="wish"

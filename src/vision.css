@@ -367,3 +367,117 @@ dialog textarea {
     padding: 8px;
   }
 }
+.events {
+  grid-column: 1/-1;
+}
+.events form {
+  margin-top: 12px;
+}
+.appointment {
+  border-bottom: 1px solid #eadfcf;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.appointment strong {
+  min-width: 0;
+}
+.events select,
+.trend select {
+  border: 1px solid #d7c9b3;
+  border-radius: 10px;
+  padding: 9px;
+  font: inherit;
+  color: inherit;
+  background: #fffcf5;
+  max-width: 100%;
+}
+.agenda {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  background: #fff1d2;
+}
+.pin {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  font-size: 10px;
+  color: #ad5b2b;
+}
+.full .pin {
+  color: #ffe0a1;
+}
+.solo .pin {
+  display: block;
+  position: static;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 12px;
+}
+.solo .dates button {
+  min-width: 0;
+}
+.trend {
+  margin: 15px 0;
+  padding: 16px;
+  background: #f5f0e4;
+  border-radius: 15px;
+  font-size: 14px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  margin: 20px 0;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 28px,
+    #dccfb977 29px 30px
+  );
+}
+.columns div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  gap: 5px;
+}
+.columns i {
+  background: linear-gradient(#68a791, #1c544b);
+  width: 65%;
+  max-width: 42px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s;
+}
+.columns div:nth-child(3n) i {
+  background: linear-gradient(#edaa90, #a24b57);
+}
+.snowflake {
+  animation: snow 3.6s linear infinite;
+}
+@keyframes snow {
+  to {
+    transform: translateY(52px);
+    opacity: 0;
+  }
+}
+@media (max-width: 620px) {
+  .trend {
+    padding: 9px;
+  }
+  .columns {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .columns div {
+    font-size: 11px;
+  }
+  .solo .pin {
+    font-size: 10px;
+  }
+}

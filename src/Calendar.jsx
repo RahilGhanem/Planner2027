@@ -1,3 +1,4 @@
+import { eventLabel } from "./Events";
 import Progress from "./Progress";
 import { Landscape, Keepsake } from "./Garden";
 import React from "react";
@@ -102,13 +103,15 @@ export default function Calendar({ db, today, open, showFirsts }) {
                   ))}
                   {month.map((day, j) => {
                     const { done, total } = stats(db, day);
+                    const events = db["events:" + day] || [];
                     const info =
                       label(day) +
                       ", " +
                       done +
                       " of " +
                       total +
-                      (memories.has(day) ? ", memory" : "");
+                      (memories.has(day) ? ", memory" : "") +
+                      events.map((e) => ", " + eventLabel(e)).join("");
                     return (
                       <button
                         key={day}
@@ -128,17 +131,38 @@ export default function Calendar({ db, today, open, showFirsts }) {
                         onClick={() => open(day)}
                       >
                         {j + 1}
+                        {events.length > 0 && (
+                          <span className="pin">
+                            {solo
+                              ? eventLabel(events[0]) +
+                                (events.length > 1
+                                  ? " +" + (events.length - 1)
+                                  : "")
+                              : "◆"}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
+                {month.flatMap((d) =>
+                  (db["events:" + d] || []).map((e, k) => (
+                    <button
+                      className="agenda"
+                      key={d + k}
+                      onClick={() => open(d)}
+                    >
+                      {d.slice(-2)} · {eventLabel(e)}
+                    </button>
+                  )),
+                )}
               </article>
             );
           })}
       </div>
       <p>
-        Crossed dates have passed. Pale jade shows a start, dark jade a complete
-        day and a rose dot a memory.
+        Open any day to add an event. Crossed dates have passed. Pale jade shows
+        a start, dark jade a complete day and a rose dot a memory.
       </p>
     </>
   );

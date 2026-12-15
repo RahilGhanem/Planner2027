@@ -1,3 +1,4 @@
+import Events from "./Events";
 import Firsts from "./Firsts";
 
 import { Landscape, Focus } from "./Garden";
@@ -150,6 +151,7 @@ function App({ initial }) {
                 <Firsts />
               ) : tab === 0 ? (
                 <>
+                  <Events day={day} />
                   <Focus day={day} />
                   <Memories day={day} />
                   <Day {...{ day, go }} />

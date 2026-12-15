@@ -1,3 +1,5 @@
+import Trends from "./Trends";
+import { surahDates } from "./model";
 import React from "react";
 import { dateOf, iso, stats, groups } from "./model";
 import { sections } from "./Firsts";
@@ -28,7 +30,7 @@ export default function Progress({ db, today, open, showFirsts }) {
     (n, [key, , list]) => n + count(key, list.length),
     0,
   );
-  const ayahs = sum((d) => db["ayah:" + d]);
+  const completed = surahDates(db).filter(Boolean).length;
   const writing = sum((d) => db[d + "d34"]);
   const all = sum((d) => stats(db, d).done);
   const extras = dates.flatMap((d) => db["extra" + d] || []);
@@ -40,11 +42,11 @@ export default function Progress({ db, today, open, showFirsts }) {
     );
   const metrics = [
     ["Today", done, total, 0],
-    ["Quran · ayahs", ayahs, 1648, 1],
+    ["Quran · surahs", completed, 19, 1],
     ["Study today", count(today + "eng", 4) + count(today + "talk", 2), 6, 2],
     ["This week", weekly, 9, 3],
     ["This month", monthly, 7, 4],
-    ["Firsts", firsts, 17, 5],
+    ["Firsts", firsts, 18, 5],
   ];
   return (
     <section className="overview">
@@ -68,6 +70,7 @@ export default function Progress({ db, today, open, showFirsts }) {
           </button>
         ))}
       </div>
+      <Trends db={db} />
       <details>
         <summary>
           All my achievements · {(db.album || []).length} memories · {photos}{" "}

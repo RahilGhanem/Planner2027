@@ -19,7 +19,9 @@ Open the local URL printed by Vite. Use the same URL and port each time to acces
 
 - Choose a date to check rituals, add one-off tasks, save reflections and attach multiple pictures. Open Today works even outside 2027. The app checks the local clock every 15 seconds and on focus. The year view marks elapsed dates independently of progress.
 - Prayer break excludes five prayers from the daily score. Qiyam is optional. The score counts daily rituals and personal tasks, independent of study exercises and longer-term goals.
-- Quran follows Ya-Sin to Al-Kahf. Enter the total newly memorized for each day. Changes to earlier days shift later passages. The phone reading links open Quran.com.
+- Check each completed surah from Ya-Sin to Al-Kahf. Older sequential passage logs credit full surahs. Manual checks override earlier logs.
+- Use the monthly chart on the home page to compare dated activity by year and metric. Weekly goals are attributed to the Monday of the week.
+- Open a date to add, edit or delete events. Each month shows its event list and marked days. The landing calendar covers 2027.
 - Weeks start on Monday. Monthly research, adventure and portfolio goals are separate from lifetime firsts. The album brings entries from all dates together.
 
 ## Personal data

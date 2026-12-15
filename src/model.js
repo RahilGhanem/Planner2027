@@ -123,3 +123,20 @@ export function stats(db, day) {
     keys.filter((k) => db[k]).length + extra.filter((t) => t.done).length;
   return { done, total: keys.length + extra.length };
 }
+
+// Explicit checks override the completed passages inferred from older backups.
+export function surahDates(db) {
+  const logs = Object.entries(db)
+    .filter(([k]) => k.startsWith("ayah:"))
+    .sort(([a], [b]) => a.localeCompare(b));
+  let end = 0;
+  return counts.map((n, i) => {
+    end += n;
+    const key = "surah:" + (36 - i);
+    if (Object.hasOwn(db, key)) return db[key];
+    let read = 0;
+    return (
+      logs.find(([, amount]) => (read += amount) >= end)?.[0].slice(5) || ""
+    );
+  });
+}
