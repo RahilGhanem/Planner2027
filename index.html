@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahil’s Apothecary • 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ec;color:#193f39;font:16px/1.5 system-ui}main{max-width:1110px;margin:auto;padding:20px}header,nav,.row,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{font:24px Georgia}button,input,textarea{font:inherit;color:inherit;border:1px solid #dad5c2;background:#fffcf5;border-radius:10px;padding:8px 12px;max-width:100%}button{cursor:pointer;transition:.2s}button:hover{border-color:#b76b69;transform:translateY(-2px)}nav{margin:18px 0;gap:5px}nav button{border:none;background:none;font-size:15px}button.active,.primary{background:#20554b;color:white}
+.hero{background:radial-gradient(ellipse at 80% 90%,#387568,#103f39 64%);border-radius:22px;position:relative;overflow:hidden;color:#fff7df;padding:36px;isolation:isolate}
+svg{position:absolute;right:0;bottom:0;height:100%;max-width:53%;z-index:-1}
+h1,h2,h3{font:normal 28px Georgia;margin:6px 0 14px}h1{font-size:clamp(32px,4vw,49px)}h3{font-size:21px}small,b{font:600 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#994452}.hero small{color:#f7d397}.hero p{max-width:48%;margin:0 0 20px}.grid>*{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;align-items:start}article{min-width:0;padding:24px;background:#fffdf7;border:1px solid #e5ddca;border-radius:18px;animation:rise .35s ease-out}label{padding:11px 0;border-top:1px solid #eee7d9;cursor:pointer;flex-wrap:nowrap}input[type=checkbox]{width:21px;height:21px;accent-color:#297464;flex:none}label:has(:checked){color:#62796a}label:has(:checked) span{text-decoration:line-through}progress{accent-color:#e99d92;width:185px;height:11px;vertical-align:middle;margin-right:10px}textarea{width:100%;min-height:100px}a{color:#8b4050}img{max-width:100%;max-height:320px;border-radius:12px}p{overflow-wrap:anywhere}footer{padding:24px 0;font-size:14px;color:#53665d}summary{cursor:pointer}details{margin:10px 0}.petal{animation:drift 7s infinite ease-in-out}.light{animation:glow 4s infinite alternate}
+@keyframes glow{to{opacity:.45}}@keyframes drift{from{transform:translate(20px,-90px)}to{transform:translate(-60px,190px) rotate(12deg);opacity:0}}@keyframes rise{from{opacity:.4;transform:translateY(7px)}}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:12px}.hero{padding:23px 20px 135px}.hero p{max-width:none}svg{height:145px;max-width:100%}article{padding:18px}nav button{padding:8px}header{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header>⚘ Rahil’s Apothecary <div class="row"><button id="prev" aria-label="Previous day">‹</button><input id="date" type="date" aria-label="Planner date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div></header>
+<nav></nav>
+<section class="hero">
+<svg viewBox="0 0 500 250" aria-hidden="true">
+<defs>
+<linearGradient id="jade"><stop stop-color="#143d3d"/><stop offset=".35" stop-color="#89c7ac"/><stop offset="1" stop-color="#215450"/></linearGradient>
+<g id="flower"><path fill="#eda59c" d="M0 0Q-30-28-5-29Q10-38 7-9Q25-34 30-13Q36 2 9 4Q38 7 19 24Q8 32 0 9Q-7 36-23 18Q-33 6-9 2Q-39 3-28-16Q-20-25 0 0"/><circle r="10" fill="#bd5865"/><circle r="5" fill="#ffdb87"/></g>
+<g id="sprig" fill="#80ac80"><path d="M0 0Q20-55 74-52Q53-10 0 0M4 0Q59-29 90 5Q41 23 4 0"/></g>
+<g id="jar" stroke="#f1cd87" stroke-width="2"><path fill="url(#jade)" d="M-24-109H24V-88Q53-83 48-47L39 0H-39L-48-47Q-53-83-24-88Z"/><rect x="-31" y="-120" width="62" height="16" rx="5" fill="#91493f"/><path d="M-45-69H45M-40-9H40"/><rect x="-15" y="-65" width="30" height="48" rx="5" fill="#fff0c8"/><use href="#flower" transform="translate(0 -41) scale(.4)"/></g>
+</defs>
+<circle cx="274" cy="115" r="96" fill="none" stroke="#d6b976"/><circle cx="274" cy="115" r="89" fill="#f8dfae"/>
+<path fill="#d6a776" d="M190 147L255 89L298 130L323 111L356 150A89 89 0 0 1 190 147"/>
+<path stroke="#502f35" stroke-width="8" fill="none" d="M510 3Q344 16 301 116M404 25L332 3M371 47L448 66"/>
+<use href="#sprig" transform="translate(392 36) rotate(88)"/><use href="#sprig" transform="translate(352 63) rotate(200)"/>
+<use href="#flower" x="352" y="49"/><use href="#flower" transform="translate(436 59) scale(1.4)"/><use href="#flower" transform="translate(310 104) scale(.65)"/>
+<use href="#sprig" transform="translate(164 222) rotate(220)"/><use href="#sprig" transform="translate(348 212) rotate(-20)"/>
+<path d="M38 223H500M110 230H477" stroke="#dbba78"/>
+<use href="#jar" transform="translate(204 222) scale(1.1)"/><use href="#jar" transform="translate(298 222) scale(.78)"/>
+<use href="#flower" x="368" y="203"/><use href="#flower" transform="translate(130 211) scale(.7)"/>
+<g fill="#ffda88" class="light"><circle cx="100" cy="94" r="3"/><circle cx="154" cy="49" r="2"/><circle cx="453" cy="163" r="3"/></g>
+<g fill="#ffb2ad"><ellipse class="petal" cx="169" cy="52" rx="8" ry="4"/><ellipse class="petal" style="animation-delay:-3s" cx="430" cy="65" rx="6" ry="4"/></g>
+</svg>
+<small id="stamp"></small><h1 id="title"></h1><p id="quote"></p><progress id="bar"></progress><span id="score"></span>
+</section>
+<div id="board" class="grid"></div>
+<footer>Stored in this browser profile on this device. Back up before clearing storage or switching devices. Backups include photos and personal notes.
+<p><button id="backup">Export backup</button> <button id="restore">Restore backup</button><input hidden type="file" id="file" accept=".json"></p></footer></main>
+<script>
+const $=id=>document.getElementById(id), key='rahil-planner-2027'
+let db=JSON.parse(localStorage.getItem(key)||'{}'),tab=0
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+$('date').value=iso(new Date())
+const tabs=['Daily rituals','Quran','Study & defence','This week','This month','Firsts','Memories']
+const counts=[83,45,54,73,30,34,60,69,88,93,227,77,64,118,78,112,135,98,110]
+const names="Ya-Sin|Fatir|Saba|Al-Ahzab|As-Sajdah|Luqman|Ar-Rum|Al-Ankabut|Al-Qasas|An-Naml|Ash-Shu‘ara|Al-Furqan|An-Nur|Al-Mu’minun|Al-Hajj|Al-Anbiya|Ta-Ha|Maryam|Al-Kahf".split('|')
+const verses=counts.flatMap((n,i)=>Array.from({length:n},(_,j)=>[names[i],36-i,j+1]))
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(db))}
+ catch{alert('Storage full or unavailable. This change is unsaved. Export a backup now.')}
+}
+const card=(tag,name,body)=>'<article><small>'+tag+'</small><h2>'+name+'</h2>'+body+'</article>'
+const tasks=(prefix,list)=>list.map((t,i)=>'<label><input type="checkbox" data-key="'+prefix+i+'"><span>'+t+'</span></label>').join('')
+const note=(k,hint)=>'<textarea aria-label="'+hint+'" placeholder="'+hint+'" data-key="'+k+'"></textarea>'
+const link=v=>'<a target="_blank" rel="noopener" href="https://quran.com/'+v[1]+'/'+v[2]+'">'+v[0]+' '+v[1]+':'+v[2]+'</a>'
+const prompts=['Explain one EquiAI result to a horse owner.','Open with a real care question. Why does it matter?','Draw your pipeline and explain each arrow.','Compare two retrieval methods with one example.','Defend your sample size and explain uncertainty.','Answer a difficult question without slides.','Give your closing argument in 60 seconds.']
+const questions=['Tell me about a time you led a team under pressure.','How would you detect data leakage?','Why might a higher retrieval score hurt answer quality?','How would you monitor a deployed model?','Describe a failed experiment and your next step.','When would you prefer precision over recall?','How would you evaluate Arabic and English fairly?','What trade-off did you make in your last hackathon?']
+const ideas=['Explore a garden and draw a leaf','Cook a new regional dish','Take a photo walk by the sea','Try a pottery class','Visit a museum with a friend','Celebrate your defence with a picnic','Take a graduation day trip','Explore a new town by train','Join a language exchange','Attend a science talk','Try a creative workshop','Make a yearbook of your favourite firsts']
+const projects=['Arabic search demo','Horse pose visualizer','Citation checker','Forecast explorer','Speech pace coach','Flashcard generator','Image similarity search','Study recommender','Plant photo journal','Multilingual FAQ search','Paper topic mapper','Recipe matcher']
+function render(){
+ const day=$('date').value,d=new Date(day+'T12:00:00'),m=day.slice(0,7),i=d.getMonth(),dow=(d.getDay()+6)%7
+ const monday=new Date(d);monday.setDate(d.getDate()-dow)
+ const w=iso(monday),week=Math.floor(Date.parse(w)/604800000)
+ const total=Object.keys(db).filter(k=>k.startsWith('ayah:')&&k.slice(5)<=day).reduce((s,k)=>s+Number(db[k]),0)
+ const goal=Math.min(5,1648-total),remaining=1648-total
+ const range=goal?link(verses[total])+' → '+link(verses[total+goal-1]):'Full cycle complete · keep revising'
+ const daily=[
+ ['01 · Morning','Begin gently',['Brush my hair after waking','Morning adhkar','Memorize Quran or revise from memory']],
+ ['02 · Prayer','Five prayers',db['pause'+day]?[]:['Fajr','Dhuhr','Asr','Maghrib','Isha']],
+ ['03 · Focus','Build my future',['EquiAI · 60 min or one small fix','English · 45 min of active practice','Present in English · record 3 minutes','PhD preparation · 20 minutes']],
+ ['04 · Night','Before sleep',['Evening adhkar','Read two pages of the Quran','Brush my hair','Brush my teeth']]]
+ const all=daily.flatMap((a,j)=>a[2].map((_,k)=>day+'d'+j+k))
+ const done=all.filter(k=>db[k]).length
+ $('stamp').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+ $('title').textContent=tab?tabs[tab]:'Welcome, Rahil'
+ $('quote').textContent=done===all.length?'Today’s rituals are complete. Let yourself rest.':['Start with one ayah and one sentence.','Your future defence begins with three minutes aloud.','A small experiment still teaches you something.','Make room for the things you do just for yourself.','On a busy day, keep the habit small.','Record the progress you might otherwise forget.','What felt easier this week?'][dow]
+ $('bar').max=all.length;$('bar').value=done;$('score').textContent=done+' / '+all.length+' today'
+ document.querySelector('nav').innerHTML=tabs.map((t,j)=>'<button class="'+(tab===j?'active':'')+'" data-tab="'+j+'">'+t+'</button>').join('')
+ let html=''
+ if(!tab) html=daily.map(([tag,title,list],j)=>card(tag,title,tasks(day+'d'+j,list)+(j===1?tasks('optional'+day,['Qiyam al-Layl · optional'])+'<label><input type="checkbox" data-key="pause'+day+'">Prayer break · exclude today</label>':j===0?range+'<p><button data-tab="1">Log ayahs →</button></p>':j===2?prompts[dow]+' <button data-tab="2">Practice</button>':''))).join('')+card('Reflection','One thing I’m proud of',note(day+'win','Even the smallest win counts'))
+ if(tab===1)html=card('Ya-Sin → Al-Kahf',total+' / 1,648 ayahs','<p>Next passage on your phone</p>'+range+'<p>Log only new ayahs in sequence. Edit the total for this day if you practice twice.</p><label>New today <input id="amount" type="number" min="0" max="'+(remaining+(db['ayah:'+day]||0))+'" value="'+(db['ayah:'+day]||0)+'"></label><button class="primary" id="log">Save count</button><p>'+Math.ceil(remaining/5)+' more sessions at five each.</p>')+
+ card('Daily practice','Learn, connect, recall','<p>Recite yesterday’s lines first. Listen, repeat each new ayah, then join the passage without looking. Check against the text. Use your phone whenever you prefer.</p><p>At five new ayahs a day, allow 330 learning days and 35 flexible days in 2027. For longer verses, take one or two. On review days, tick the daily ritual and leave the new count at zero.</p>'+(total?'Review the last five from '+link(verses[Math.max(0,total-5)]):'')+tasks(day+'review',['Recall yesterday’s passage','Revisit a passage from last week']))+
+ card('19 surahs','My route',names.map((n,j)=>'<p>'+n+' · '+Math.min(counts[j],Math.max(0,total-counts.slice(0,j).reduce((a,b)=>a+b,0)))+' / '+counts[j]+'</p>').join(''))
+ if(tab===2)html=card('English · C2 target by 30 April','45 minutes a day','<p>January · Record a baseline talk and essay. February · Summarize complex arguments. March · Debate and rewrite for precision. April · Take timed C2 practice tests and seek independent feedback. May onward · Maintain through defence practice.</p>'+tasks(day+'eng',['10 min · shadow an English lecture','15 min · read an article and collect five phrases','15 min · write a 150-word critique','5 min · correct errors and reuse one phrase'])+note(day+'english','What did I correct today?'))+
+ card('June 2027 · Defence','Speak without a script','<p>'+prompts[dow]+'</p><p>January to March · Record 3 minutes daily. April · Explain one slide in 5 minutes. May · Rehearse the full talk weekly with a friend. June · Practice timed questions and demo recovery.</p>'+tasks(day+'talk',['Watch the recording and check pace','Repeat the weakest section'])+note(day+'speech','One improvement for tomorrow'))+
+ card('EquiAI · July graduation','One measurable step','<p>January · Audit labels and splits. February · Reproduce baselines. March · Compare models. April · Analyze failures and freeze results. May · Finish thesis and slides. June · Defend. July · Archive code and celebrate.</p>'+note(day+'fyp','Question, experiment, result and next step'))+
+ card('PhD · 20 minutes','Prepare for research','<p>'+['Linear algebra · explain an eigenvector','Probability · solve a Bayes problem','Optimization · derive one gradient','Machine learning · compare two losses','Read a paper and identify a gap','Solve a timed past question','Review missed questions'][dow]+'</p>'+note(day+'phd','What can I explain from memory?'))
+ if(tab===3)html=card('Week of '+w,'Give and grow',tasks(w+'life',['Give sadaqah within my means','Check soil and leaves before watering','Cook one dish independently','Review my driving licence progress','Check English and Quran progress']))+
+ card('Career','Mock interview','<p>'+questions[week%questions.length]+'</p>'+tasks(w+'work',['Record a two-minute answer','Apply to two suitable remote jobs','Follow up on one application','Find one funded opportunity abroad'])+note(w+'answer','Situation, action, outcome and feedback'))+
+ card('Portfolio · two-week sprint',projects[i],'<p>Pick any two weeks this month. Week one · Define the user, choose public data and build a baseline. Week two · Evaluate, test and publish a demo with a README.</p>'+tasks(m+'git',['Build the baseline','Publish on GitHub'])+note(m+'url','Repository URL and one lesson'))
+ if(tab===4)html=card(m,'An adventure for me','<p>'+ideas[i]+'</p>'+tasks(m+'adventure',['Try a new place or experience'])+note(m+'plan','My plan, date and budget'))+
+ card('Research','Share something each month',tasks(m+'paper',['Check a conference call and funding','Participate in a conference or session','Draft and review one research output','Publish a paper, technical post or reproducible demo'])+'<p>Track peer-reviewed publications separately. Submit when the work is ready.</p>'+note(m+'pub','Venue, deadline, submission, decision and publication link'))+
+ card('Monthly review','What changed?',note(m+'review','English scores, Quran progress, favourite memory and next priority'))
+ if(tab===5)html=card('2027 · Personal','Things I want to experience',tasks('first',['Try crevettes (shrimp)','Go to the cinema','Spend a day by the sea','Plant something and give it a name','Cook a meal for someone','Try something outside Algeria','Attend a hackathon','Speak at a conference'])+note('plant','Plant name, light, watering and growth notes'))+
+ card('2027 · Independence','My next chapter',tasks('future',['Prepare a remote-work CV and portfolio','Land an online job','Choose a driving school','Study the highway code','Practice with an instructor','Earn my driving licence','Defend EquiAI','Graduate in July','Publish a peer-reviewed paper'])+note('futureNotes','Dreams I want to add'))
+ if(tab===6)html=card(day,'Save a memory','<p>Hackathons, firsts, recipes, travel or quiet moments. Add another entry whenever something happens.</p><textarea id="story" placeholder="Name, team, what happened and what I learned"></textarea><input aria-label="Photos" id="photos" type="file" multiple accept="image/*"><p><button class="primary" id="add">Keep this memory</button></p><small>Photos are compressed locally</small>')+'<div id="album"></div>'
+ $('board').innerHTML=html
+ document.querySelectorAll('[data-key]').forEach(el=>{
+ const k=el.dataset.key
+ if(el.type==='checkbox')el.checked=!!db[k];else el.value=db[k]||''
+ el.oninput=()=>{db[k]=el.type==='checkbox'?el.checked:el.value;save();if(el.type==='checkbox')render()}
+ })
+ if($('log'))$('log').onclick=()=>{
+ const el=$('amount'),v=el.valueAsNumber
+ if(!el.reportValidity()||!Number.isInteger(v))return
+ const sum=Object.keys(db).filter(k=>k.startsWith('ayah:')&&k!=='ayah:'+day).reduce((s,k)=>s+db[k],v)
+ if(sum>1648)return alert('Later entries would exceed 1,648.')
+ db['ayah:'+day]=v;if(v)db[day+'d02']=true;save();render()
+ }
+ if(tab===6){
+ const entries=db.album||[]
+ entries.forEach((entry,j)=>{
+ const box=document.createElement('article')
+ box.innerHTML='<small></small><p style="white-space:pre-wrap"></p>'
+ box.firstChild.textContent=entry.day;box.lastChild.textContent=entry.story
+ for(const src of entry.photos){const img=new Image();img.alt='Memory from '+entry.day;img.src=src;box.append(img)}
+ const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{if(confirm('Delete this memory?')){entries.splice(j,1);save();render()}}
+ box.append(del);$('album').append(box)
+ })
+ $('add').onclick=async e=>{
+ const story=$('story').value,files=[...$('photos').files]
+ if(!story.trim()&&!files.length)return
+ e.target.disabled=true
+ try{
+ const photos=[]
+ for(const f of files){
+ const img=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,800/Math.max(img.width,img.height))
+ c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
+ photos.push(c.toDataURL('image/jpeg',.68))
+ }
+ db.album=[{day,story,photos},...(db.album||[])];save();render()
+ }catch{alert('Unable to read photo. Try a JPEG.');e.target.disabled=false}
+ }
+ }
+}
+document.onclick=e=>{if(e.target.dataset.tab!==undefined){tab=Number(e.target.dataset.tab);render();scrollTo(0,0)}}
+$('date').onchange=()=>{if(!$('date').value)$('date').value=iso(new Date());render()}
+$('today').onclick=()=>{$('date').value=iso(new Date());render()}
+$('prev').onclick=()=>{$('date').stepDown();render()}
+$('next').onclick=()=>{$('date').stepUp();render()}
+$('backup').onclick=()=>{
+ const a=document.createElement('a');a.download='Rahil-'+iso(new Date())+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({planner:1,db})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{
+ const data=JSON.parse(await e.target.files[0].text())
+ if(data.planner!==1||!data.db||data.db.constructor!==Object)throw Error()
+ let n=0
+ for(const [k,v] of Object.entries(data.db)){
+ if(k==='album'){if(!Array.isArray(v)||!v.every(x=>typeof x.story==='string'&&typeof x.day==='string'&&Array.isArray(x.photos)&&x.photos.every(p=>typeof p==='string'&&p.startsWith('data:image/jpeg;base64,'))))throw Error()}
+ else if(k.startsWith('ayah:')){if(!Number.isInteger(v)||v<0||(n+=v)>1648)throw Error()}
+ else if(!['string','boolean'].includes(typeof v))throw Error()
+ }
+ if(confirm('Replace all current planner data with this backup?')){
+ localStorage.setItem(key,JSON.stringify(data.db));db=data.db;render()
+ }
+ }catch{alert('Backup invalid or too large for browser storage.')}
+ e.target.value=''
+}
+render()
+</script></html>
