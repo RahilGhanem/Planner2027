@@ -135,38 +135,4 @@ export default function Goals({ day, tab }) {
         ),
       ),
     ];
-  if (tab === 5)
-    return [
-      card(
-        "2027 · Personal",
-        "Things I want to experience",
-        tasks("first", [
-          "Try crevettes (shrimp)",
-          "Go to the cinema",
-          "Spend a day by the sea",
-          "Plant something and give it a name",
-          "Cook a meal for someone",
-          "Try something outside Algeria",
-          "Attend a hackathon",
-          "Speak at a conference",
-        ]),
-        note("plant", "Plant name, light, watering and growth notes"),
-      ),
-      card(
-        "2027 · Independence",
-        "My next chapter",
-        tasks("future", [
-          "Prepare a remote-work CV and portfolio",
-          "Land an online job",
-          "Choose a driving school",
-          "Study the highway code",
-          "Practice with an instructor",
-          "Earn my driving licence",
-          "Defend EquiAI",
-          "Graduate in July",
-          "Publish a peer-reviewed paper",
-        ]),
-        note("futureNotes", "Dreams I want to add"),
-      ),
-    ];
 }

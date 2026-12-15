@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48">
+<g stroke="#987733" stroke-opacity=".105" fill="none">
+<path id="a" d="M0 24a24 24 0 0 1 48 0M6 24a18 18 0 0 1 36 0M12 24a12 12 0 0 1 24 0M18 24a6 6 0 0 1 12 0"/>
+<use href="#a" x="48"/><use href="#a" x="-24" y="24"/><use href="#a" x="24" y="24"/><use href="#a" x="72" y="24"/>
+</g></svg>

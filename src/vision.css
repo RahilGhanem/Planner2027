@@ -1,0 +1,277 @@
+body {
+  background:
+    url("/silk.svg"),
+    radial-gradient(ellipse at top left, #f7dcd4, transparent 42%),
+    radial-gradient(ellipse at bottom right, #bfd6c4, transparent 50%), #faf4e5;
+  background-attachment: fixed;
+}
+header {
+  background: #fffaf0e8;
+  padding: 4px 16px;
+  border: 1px solid #dfd3b7;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.boardButton {
+  color: #943e51;
+  background: #fae1df;
+}
+.heroActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.boardLink {
+  color: #ffe9bd;
+  border: 1px solid #eac89788;
+  background: #153a36;
+}
+.monthHead {
+  padding: 14px 0;
+}
+.monthHead h2 {
+  margin: 3px 0;
+  font-size: 34px;
+}
+.monthHead span {
+  font: 14px system-ui;
+}
+.monthHead select {
+  background: #fffaf1;
+  border: 1px solid #ccbc99;
+  padding: 10px;
+  border-radius: 9px;
+  color: #183f39;
+  font: inherit;
+}
+.months .featured {
+  border: 2px solid #316656;
+  background: linear-gradient(140deg, #fffcf4, #dfeddd);
+  box-shadow: 0 6px 18px #2f5b4722;
+}
+.months.solo {
+  grid-template-columns: 1fr;
+}
+.solo .dates button {
+  min-height: 68px;
+  font-size: 18px;
+  border: 1px solid #b4bba777;
+}
+.vision {
+  grid-column: 1/-1;
+}
+.cover {
+  background:
+    linear-gradient(90deg, #103932 5%, transparent 75%),
+    url("/garden.svg") right center/auto 100% no-repeat,
+    #103932;
+  color: #fff1cf;
+  border-radius: 22px;
+  padding: 32px;
+  outline: 1px solid #e2bd7555;
+  outline-offset: -9px;
+}
+.cover small {
+  color: #ffd599;
+}
+.cover p {
+  max-width: 50%;
+}
+.vision section {
+  margin: 32px 0;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.wish {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 220px;
+  padding: 15px 14px 22px;
+  border-radius: 70px 70px 14px 14px;
+  background: linear-gradient(#f2c7bd, #fffbf2);
+  border-color: #ccad85;
+  box-shadow: 0 7px 12px #74482312;
+  outline: 1px solid #fff9e5;
+  outline-offset: -6px;
+  font: 21px/1.16 Georgia;
+  overflow: hidden;
+}
+.wish:nth-child(4n + 2) {
+  background: linear-gradient(#acd3c8, #fffbf2);
+}
+.wish:nth-child(4n + 3) {
+  background: linear-gradient(#f5d59a, #fffbf2);
+}
+.wish:nth-child(4n) {
+  background: linear-gradient(#d7cde3, #fffbf2);
+}
+.wishIcon {
+  width: 145px;
+  max-width: 90%;
+  overflow: visible;
+}
+.seal {
+  position: absolute;
+  right: 14px;
+  top: 30px;
+  font: 12px system-ui;
+  color: #755035;
+}
+.wish[aria-pressed="true"] {
+  background: linear-gradient(#397567, #15483f);
+  color: #fff3d6;
+}
+.wish[aria-pressed="true"] .seal {
+  border-radius: 50%;
+  width: 25px;
+  line-height: 25px;
+  background: #ffe2a0;
+  color: #16382e;
+}
+.confetti {
+  position: absolute;
+  top: 48%;
+  font-size: 25px;
+  color: #ffefb0;
+  animation: scatter 1s forwards;
+  opacity: 0;
+}
+.wishIcon g,
+.wishIcon path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hoverArt {
+  transition: transform 0.3s;
+}
+.wish:is(:hover, :focus-visible) .hoverArt {
+  transform: scale(1.09);
+}
+.swim,
+.hoverArt {
+  animation: sway 3.8s ease-in-out infinite;
+}
+.wish:nth-child(even) .hoverArt {
+  animation-delay: -1.6s;
+}
+.wish:is(:hover, :focus-visible) .hoverArt {
+  animation: none;
+}
+.clap {
+  transform-origin: left bottom !important;
+  animation: clack 2.8s infinite;
+}
+.wave {
+  animation: tide 3s infinite ease-in-out;
+}
+.fly,
+.steam {
+  animation: soar 3s infinite;
+}
+.grow {
+  transform-origin: center bottom !important;
+  animation: sprout 3s infinite;
+}
+.blink,
+.glint {
+  animation: shine 2.3s infinite;
+}
+@keyframes shine {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes sprout {
+  50% {
+    transform: scaleY(0.8) rotate(-6deg);
+  }
+}
+@keyframes soar {
+  50% {
+    transform: translate(4px, -6px);
+  }
+}
+@keyframes clack {
+  30%,
+  55% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes tide {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+@keyframes scatter {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.6);
+  }
+}
+@media (max-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wish {
+    font-size: 17px;
+    min-height: 175px;
+    padding: 16px 8px;
+    border-radius: 40px 40px 10px 10px;
+  }
+  .seal {
+    top: 14px;
+  }
+  .wishIcon {
+    width: 115px;
+  }
+  .cover {
+    padding: 22px 20px 140px;
+    background-size:
+      100%,
+      auto 145px;
+    background-position:
+      center,
+      right bottom;
+  }
+  .cover p {
+    max-width: none;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  header {
+    padding: 12px 8px 0;
+  }
+  header nav {
+    gap: 1px;
+  }
+  header nav button {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .solo .dates button {
+    min-height: 43px;
+  }
+}

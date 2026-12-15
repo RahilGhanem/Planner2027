@@ -1,3 +1,5 @@
+import Firsts from "./Firsts";
+
 import { Landscape, Focus } from "./Garden";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,6 +11,7 @@ import { Day, Quran } from "./Day";
 import Memories from "./Memories";
 import Goals from "./Goals";
 import "./style.css";
+import "./vision.css";
 const tabs = [
   "My day",
   "Quran",
@@ -48,6 +51,11 @@ function App({ initial }) {
     setDb((old) => ({ ...old, ...patch }));
     write(patch).catch(() => fail(true));
   }
+  function showFirsts() {
+    if (!day) open(today);
+    go(5);
+    window.scrollTo(0, 0);
+  }
   const { done, total } = stats(db, day || today);
   return (
     <Store.Provider value={{ db, change }}>
@@ -61,6 +69,12 @@ function App({ initial }) {
               Year 2027
             </button>
             <button onClick={() => open(today)}>Today</button>
+            <button
+              className={tab === 5 ? "active" : "boardButton"}
+              onClick={showFirsts}
+            >
+              ✦ Firsts
+            </button>
             <button
               onClick={() => {
                 if (!day) open(today);
@@ -77,56 +91,64 @@ function App({ initial }) {
           </p>
         )}
         {!day ? (
-          <Calendar {...{ db, today, open }} />
+          <Calendar {...{ db, today, open, showFirsts }} />
         ) : (
           <>
-            <div className="row toolbar">
-              <button aria-label="Previous day" onClick={() => shift(-1)}>
-                ‹
-              </button>
-              <input
-                aria-label="Choose date"
-                type="date"
-                value={day}
-                onChange={(e) => e.target.value && open(e.target.value)}
-              />
-              <button aria-label="Next day" onClick={() => shift(1)}>
-                ›
-              </button>
-            </div>
-            <section className="hero compact">
-              <small>{label(day)}</small>
-              <h1>{done === total ? "Time to rest, Rahil" : tabs[tab]}</h1>
-              <progress value={done} max={total} /> {done} / {total} rituals ·{" "}
-              {Math.round((done / total) * 100)}%
-              <p>
-                {
-                  [
-                    "Begin with one small thing.",
-                    "Your voice grows stronger with practice.",
-                    "You can always start again.",
-                    "Make time for something you love.",
-                    "Even a small experiment teaches you something.",
-                    "Let today be enough.",
-                    "Keep a little piece of today.",
-                  ][dateOf(day).getDay()]
-                }
-              </p>
-              <Landscape day={day} />
-            </section>
-            <nav>
-              {tabs.map((text, i) => (
-                <button
-                  key={i}
-                  className={tab === i ? "active" : ""}
-                  onClick={() => go(i)}
-                >
-                  {text}
-                </button>
-              ))}
-            </nav>
+            {tab !== 5 && (
+              <>
+                <div className="row toolbar">
+                  <button aria-label="Previous day" onClick={() => shift(-1)}>
+                    ‹
+                  </button>
+                  <input
+                    aria-label="Choose date"
+                    type="date"
+                    value={day}
+                    onChange={(e) => e.target.value && open(e.target.value)}
+                  />
+                  <button aria-label="Next day" onClick={() => shift(1)}>
+                    ›
+                  </button>
+                </div>
+                <section className="hero compact">
+                  <small>{label(day)}</small>
+                  <h1>{done === total ? "Time to rest, Rahil" : tabs[tab]}</h1>
+                  <progress value={done} max={total} /> {done} / {total} rituals
+                  · {Math.round((done / total) * 100)}%
+                  <p>
+                    {
+                      [
+                        "Begin with one small thing.",
+                        "Your voice grows stronger with practice.",
+                        "You can always start again.",
+                        "Make time for something you love.",
+                        "Even a small experiment teaches you something.",
+                        "Let today be enough.",
+                        "Keep a little piece of today.",
+                      ][dateOf(day).getDay()]
+                    }
+                  </p>
+                  <Landscape day={day} />
+                </section>
+              </>
+            )}
+            {tab !== 5 && (
+              <nav>
+                {tabs.map((text, i) => (
+                  <button
+                    key={i}
+                    className={tab === i ? "active" : ""}
+                    onClick={() => go(i)}
+                  >
+                    {text}
+                  </button>
+                ))}
+              </nav>
+            )}
             <div className="grid" key={day + tab}>
-              {tab === 0 ? (
+              {tab === 5 ? (
+                <Firsts />
+              ) : tab === 0 ? (
                 <>
                   <Focus day={day} />
                   <Memories day={day} />
@@ -168,8 +190,20 @@ function App({ initial }) {
   );
 }
 const root = createRoot(document.getElementById("root"));
-load()
-  .then((initial) => root.render(<App initial={initial} />))
+const intro = document.getElementById("intro");
+const entrance = new Promise((resolve) => {
+  const timer = setTimeout(
+    resolve,
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1900,
+  );
+  intro.querySelector("button").onclick = () => {
+    clearTimeout(timer);
+    resolve();
+  };
+});
+Promise.all([load(), entrance])
+  .then(([initial]) => root.render(<App initial={initial} />))
   .catch(() =>
     root.render(<p>Enable browser storage and reload to open your journal.</p>),
-  );
+  )
+  .finally(() => intro.remove());
