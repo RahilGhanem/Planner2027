@@ -1,15 +1,29 @@
 # Rahil’s Apothecary · Planner 2027
 
-Download [index.html](./index.html) using GitHub’s **Download raw file** button. Open the saved file in a modern browser. Keep it in the same location and use the same browser profile. No installation or server is required. Quran links require internet access.
+A personal React and Vite journal. The first screen is the whole year, with Monday-first weeks and dates checked against the [Algeria calendar](https://www.timeanddate.com/calendar/?country=123&year=2027). No internet connection is required for date calculations.
 
-## Your rhythm
+## Run locally
 
-- **Daily rituals** counts 16 checks. Prayer break removes five from the day’s score. Qiyam is always optional. Use the date picker to revisit any day.
-- **Quran** follows surahs 36 down to 18, each in ascending ayah order. Start with Ya-Sin 1–5. Enter the total newly memorized that day, excluding revision. The next passage follows your cumulative count. Changing an older entry shifts subsequent passages. [Chapter counts](https://en.wikipedia.org/wiki/List_of_chapters_in_the_Quran) total 1,648. Five per learning day leaves 35 flexible days in 2027.
-- **Study & defence** combines English practice, EquiAI, PhD study and speaking. Record with your phone and log feedback here. Use a C2 practice test in January and repeat in April to measure progress.
-- **This week** resets on Mondays. **This month** tracks adventures and research. The two-week GitHub sprint is shared across the month.
-- **Firsts** carries across dates. **Memories** accepts multiple compressed photos per entry.
+Install Node.js 22.12+ or 24, then run these commands in a terminal.
 
-## Keep your journal safe
+```sh
+git clone https://github.com/RahilGhanem/Planner2027.git
+cd Planner2027
+npm ci
+npm run dev
+```
 
-Entries live in localStorage, separate from GitHub. They are not encrypted or synced. Local file storage varies by browser. Test a check and reload before relying on it. Export a JSON backup regularly, especially before moving the file or changing devices. Keep backups private. Restore replaces all entries. Browser storage has limited space. If a storage warning appears, export immediately before closing, then remove older backed-up photos to free space. Keep original photos separately.
+Open the local URL printed by Vite. Use the same URL and port each time to access your saved data. Run `npm test` for model checks and `npm run build` for a static build in dist. Use `npm run preview` to preview it on a separate origin.
+
+## Using the planner
+
+- Choose a date to check rituals, add one-off tasks, save reflections and attach multiple pictures. Open Today works even outside 2027. The app checks the local clock every 15 seconds and on focus. The year view marks elapsed dates independently of progress.
+- Prayer break excludes five prayers from the daily score. Qiyam is optional. The score counts daily rituals and personal tasks, independent of study exercises and longer-term goals.
+- Quran follows Ya-Sin to Al-Kahf. Enter the total newly memorized for each day. Changes to earlier days shift later passages. The phone reading links open Quran.com.
+- Weeks start on Monday. Monthly research, adventure and portfolio goals are separate from lifetime firsts. The album brings entries from all dates together.
+
+## Personal data
+
+IndexedDB database rahil-2027, object store journal, holds the checks, notes and photo album on this browser profile and origin. No login, server upload or cross-device sync. Local data is unencrypted. Anyone using this browser profile can open the journal. Photos are resized to at most 1400 pixels on the long edge and saved as JPEG. Keep originals separately. Large albums may slow down saves or reach browser limits.
+
+Export a private JSON backup regularly and before changing browsers, addresses or devices. Restore replaces your current entries. To migrate from the standalone version, export there and restore here. Never commit personal backups. Clearing browser data can erase your journal.
