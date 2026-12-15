@@ -96,6 +96,7 @@ export function groups(db, day) {
         "Read two pages of the Quran",
         "Brush my hair",
         "Brush my teeth",
+        "Write something today",
       ],
     ],
   ];

@@ -275,3 +275,95 @@ header {
     min-height: 43px;
   }
 }
+.overview {
+  padding: 22px;
+  margin: 18px 0;
+  background: #fffcf4;
+  border: 1px solid #dbc9a8;
+  border-radius: 18px;
+}
+.overview h2 {
+  margin: 0;
+}
+.meters,
+.breakdown,
+.snaps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.meters button {
+  background: #e8efe4;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  font-size: 14px;
+  min-width: 0;
+}
+.meters button:nth-child(even) {
+  background: #f9e8dc;
+}
+.meters strong {
+  font: 23px Georgia;
+}
+.meters progress {
+  width: 100%;
+  margin: 0;
+  accent-color: #237562;
+}
+.overview summary {
+  cursor: pointer;
+  color: #903d51;
+}
+.breakdown {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  font-size: 14px;
+}
+.breakdown p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #e9e1d0;
+  padding-bottom: 6px;
+}
+.breakdown strong {
+  white-space: nowrap;
+  color: #903d51;
+}
+.timestamp {
+  font: 13px/1.6 system-ui;
+}
+dialog {
+  background: #fffaf0;
+  color: #173e36;
+  border: 1px solid #e6c795;
+  border-radius: 20px;
+  width: min(94vw, 560px);
+  max-height: 90dvh;
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #062722b8;
+  backdrop-filter: blur(5px);
+}
+dialog textarea {
+  min-height: 130px;
+}
+.snaps img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+@media (max-width: 540px) {
+  .meters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .overview {
+    padding: 12px;
+  }
+  .meters button {
+    padding: 8px;
+  }
+}

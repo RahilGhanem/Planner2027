@@ -37,9 +37,9 @@ function App({ initial }) {
     };
   }, []);
   const day = selected === "today" ? today : selected;
-  function open(value) {
+  function open(value, target = 0) {
     select(value === today ? "today" : value);
-    go(0);
+    go(target);
     scrollTo(0, 0);
   }
   function shift(n) {

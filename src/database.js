@@ -9,7 +9,16 @@ export async function restore(file, current) {
   if (planner !== 1 || !db || db.constructor !== Object) throw Error();
   let n = 0;
   for (const [key, v] of Object.entries(db)) {
-    if (key === "album") {
+    if (key.startsWith("pictures:")) {
+      if (
+        !Array.isArray(v) ||
+        !v.every(
+          (s) =>
+            typeof s === "string" && s.startsWith("data:image/jpeg;base64,"),
+        )
+      )
+        throw Error();
+    } else if (key === "album") {
       if (
         !Array.isArray(v) ||
         !v.every(

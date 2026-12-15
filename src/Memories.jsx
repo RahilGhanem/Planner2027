@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Store, Note } from "./Fields";
 import { label } from "./model";
-async function compress(file) {
+export async function compress(file) {
   const image = await createImageBitmap(file);
   const canvas = document.createElement("canvas");
   const scale = Math.min(1, 1400 / Math.max(image.width, image.height));

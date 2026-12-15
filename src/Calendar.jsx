@@ -1,3 +1,4 @@
+import Progress from "./Progress";
 import { Landscape, Keepsake } from "./Garden";
 import React from "react";
 import { months, label, dateOf, stats } from "./model";
@@ -37,6 +38,7 @@ export default function Calendar({ db, today, open, showFirsts }) {
         </div>
         <Landscape />
       </section>
+      <Progress {...{ db, today, open, showFirsts }} />
       <div className="collection">
         <span>
           Each month grows a flower with your first check. More active days make

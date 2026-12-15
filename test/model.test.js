@@ -15,8 +15,8 @@ test("optional prayers, daily boundaries and personal tasks", () => {
     [day + "d00"]: true,
     ["extra" + day]: [{ text: "Read", done: true }],
   };
-  assert.deepEqual(stats(db, day), { done: 2, total: 12 });
-  assert.deepEqual(stats(db, "2027-01-02"), { done: 0, total: 16 });
+  assert.deepEqual(stats(db, day), { done: 2, total: 13 });
+  assert.deepEqual(stats(db, "2027-01-02"), { done: 0, total: 17 });
 });
 test("memorization order", () => {
   assert.equal(verses.length, 1648);

@@ -12,6 +12,30 @@ export function Day({ day, go }) {
           <small>{tag}</small>
           <h2>{title}</h2>
           <Checks prefix={day + "d" + i} list={list} />
+          {i === 3 && (
+            <>
+              <textarea
+                aria-label="Daily writing"
+                placeholder="A line of poetry, an idea, a moment I noticed…"
+                value={db[day + "writing"] || ""}
+                onChange={(e) =>
+                  change({
+                    [day + "writing"]: e.target.value,
+                    [day + "d34"]: !!e.target.value.trim(),
+                  })
+                }
+              />
+              <small>
+                {
+                  (db[day + "writing"] || "")
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean).length
+                }{" "}
+                words · auto-saved
+              </small>
+            </>
+          )}
           {i === 0 && <button onClick={() => go(1)}>My Quran passage →</button>}
           {i === 1 && (
             <>
