@@ -1,3 +1,4 @@
+import { Landscape, Focus } from "./Garden";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Store } from "./Fields";
@@ -111,7 +112,7 @@ function App({ initial }) {
                   ][dateOf(day).getDay()]
                 }
               </p>
-              <img src="./garden.svg" alt="" />
+              <Landscape day={day} />
             </section>
             <nav>
               {tabs.map((text, i) => (
@@ -127,6 +128,7 @@ function App({ initial }) {
             <div className="grid" key={day + tab}>
               {tab === 0 ? (
                 <>
+                  <Focus day={day} />
                   <Memories day={day} />
                   <Day {...{ day, go }} />
                 </>

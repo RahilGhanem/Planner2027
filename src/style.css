@@ -311,3 +311,108 @@ fieldset {
     transition: none !important;
   }
 }
+.hero {
+  background: #103932;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.hero.compact {
+  min-height: 280px;
+}
+.land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  height: 100%;
+  z-index: -1;
+}
+.hero h1,
+.compact p {
+  max-width: 48%;
+}
+.collection,
+.keepsake {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.collection {
+  margin: 16px 4px;
+  font-size: 14px;
+}
+.draw {
+  color: #8e4051;
+  border-color: #ce987d;
+}
+.keepsake {
+  width: 100%;
+  padding: 24px;
+  background: #fffcf1;
+  border: 1px solid #ddcaa5;
+  border-radius: 15px;
+  justify-content: flex-start;
+}
+.keepsake div {
+  flex: 1;
+  min-width: 175px;
+}
+.keepsake img {
+  width: 160px;
+  height: 135px;
+  object-fit: cover;
+  border: 8px solid white;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 18px #482e2022;
+}
+.focus {
+  grid-column: 1/-1;
+  background: linear-gradient(110deg, #fffdf7, #ebedda);
+}
+.spark {
+  animation: twinkle 3s infinite alternate;
+}
+.bloom {
+  animation: openFlower 0.65s ease-out;
+}
+.float {
+  animation: fall 12s infinite linear;
+}
+@keyframes openFlower {
+  from {
+    transform: scale(0.05) rotate(-80deg);
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.1;
+  }
+}
+@keyframes fall {
+  from {
+    transform: translate(0, -10px);
+  }
+  to {
+    transform: translate(-110px, 280px);
+    opacity: 0;
+  }
+}
+@media (max-width: 850px) {
+  .hero,
+  .hero.compact {
+    padding: 25px 22px 42vw;
+  }
+  .land {
+    width: 100%;
+    height: auto;
+  }
+  .hero h1,
+  .hero p {
+    max-width: none;
+  }
+}

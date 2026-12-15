@@ -1,3 +1,4 @@
+import { Landscape, Keepsake } from "./Garden";
 import React from "react";
 import { months, label, dateOf, stats } from "./model";
 export default function Calendar({ db, today, open }) {
@@ -17,8 +18,15 @@ export default function Calendar({ db, today, open }) {
         <button className="gold" onClick={() => open(today)}>
           Open today →
         </button>
-        <img src="./garden.svg" alt="" />
+        <Landscape />
       </section>
+      <div className="collection">
+        <span>
+          Each month grows a flower with your first check. More active days make
+          it bloom.
+        </span>
+        <Keepsake open={open} today={today} />
+      </div>
       <div className="summary">
         <strong>{elapsed} / 365 days passed</strong>
         <progress max="365" value={elapsed} />
