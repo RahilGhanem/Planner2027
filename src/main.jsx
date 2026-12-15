@@ -196,7 +196,7 @@ const intro = document.getElementById("intro");
 const entrance = new Promise((resolve) => {
   const timer = setTimeout(
     resolve,
-    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1900,
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600,
   );
   intro.querySelector("button").onclick = () => {
     clearTimeout(timer);

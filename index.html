@@ -4,15 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#113f39" />
+    <link rel="preload" as="image" href="/maomao.webp" />
     <link rel="stylesheet" href="/entrance.css" />
     <title>Rahil’s Apothecary · 2027</title>
   </head>
   <body>
     <div id="intro">
-      <div class="moon"><i>✿</i><span>✦</span></div>
-      <div>Rahil’s Apothecary</div>
-      <small role="status">Opening your garden · 2027</small>
-      <button>Skip intro →</button>
+      <img src="/maomao.webp" alt="Maomao examining a golden vial by lantern light" fetchpriority="high" />
+      <div class="entry-copy">
+        <small>✦　PERSONAL JOURNAL　✦</small>
+        <h1>Rahil’s<br/><em>Apothecary</em></h1>
+        <div class="entry-rule" aria-hidden="true">✿</div>
+        <p role="status">Opening your garden · 2027</p>
+        <button>Skip intro →</button>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
