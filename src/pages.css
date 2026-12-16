@@ -117,3 +117,27 @@ main .journal label {
 main .monthHead {
   scroll-margin-top: 12px;
 }
+.wish .charm {
+  display: block;
+  width: min(165px, 90%);
+  aspect-ratio: 1;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 4px #442b161f);
+  transition: transform 0.35s;
+}
+.wish:is(:hover, :focus-visible) .charm {
+  transform: translateY(-4px) rotate(-3deg);
+}
+.wish[aria-pressed="true"] .charm {
+  animation: charmReveal 0.55s ease-out;
+}
+@keyframes charmReveal {
+  50% {
+    transform: scale(1.07) rotate(4deg);
+  }
+}
+.gymPlan {
+  background: #e2eee4;
+  color: #214e44;
+}

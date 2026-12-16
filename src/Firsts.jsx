@@ -153,7 +153,7 @@ export default function Firsts() {
           <div className="tiles">
             {items.map((text, i) => {
               const id = key + i,
-                index = key === "first" ? (i === 8 ? 17 : i) : i + 8;
+                index = key === "first" ? i : i + 9;
               return (
                 <button
                   className="wish"

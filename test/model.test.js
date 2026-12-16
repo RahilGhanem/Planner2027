@@ -15,7 +15,7 @@ test("optional prayers, daily boundaries and personal tasks", () => {
     [day + "d00"]: true,
     ["extra" + day]: [{ text: "Read", done: true }],
   };
-  assert.deepEqual(stats(db, day), { done: 2, total: 13 });
+  assert.deepEqual(stats(db, day), { done: 2, total: 14 });
   assert.deepEqual(stats(db, "2027-01-02"), { done: 0, total: 17 });
 });
 test("memorization order", () => {
@@ -38,4 +38,19 @@ test("one distinct quote for each local day of 2027", () => {
     new Set(months.flat().map((d) => dailyQuote(dateOf(d)))).size,
     365,
   );
+});
+import { gym } from "../src/model.js";
+test("three leg days and one back session every eight days", () => {
+  const days = months.flat();
+  assert.equal(days.filter(gym).length, 183);
+  for (let i = 0; i < days.length; i++)
+    assert.equal(!!gym(days[i]), i % 2 === 0);
+  for (let i = 0; i + 8 <= days.length; i += 8) {
+    const sessions = days
+      .slice(i, i + 8)
+      .map(gym)
+      .filter(Boolean);
+    assert.equal(sessions.filter((x) => x.startsWith("Legs")).length, 3);
+    assert.equal(sessions.filter((x) => x === "Back").length, 1);
+  }
 });

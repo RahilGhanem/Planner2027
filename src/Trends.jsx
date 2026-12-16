@@ -42,6 +42,7 @@ export default function Trends({ db }) {
       "Daily progress",
       [
         ["Tasks checked", (day) => stats(db, day).done],
+        ["Gym sessions", (d) => !!db[d + "d24"]],
         ["Active days", (day) => stats(db, day).done > 0],
         [
           "Complete days",

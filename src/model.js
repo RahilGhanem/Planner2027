@@ -62,6 +62,13 @@ export const projects = [
   "Paper topic mapper",
   "Recipe matcher",
 ];
+export function gym(day) {
+  const offset = (Date.parse(day) - Date.UTC(2027, 0, 1)) / 86400000;
+  if (!Number.isInteger(offset) || offset % 2) return null;
+  return ["Legs · quads", "Legs · glutes", "Back", "Legs · hamstrings"][
+    (((offset / 2) % 4) + 4) % 4
+  ];
+}
 export function groups(db, day) {
   return [
     [
@@ -82,10 +89,11 @@ export function groups(db, day) {
       "03 · Focus",
       "Build my future",
       [
-        "EquiAI · 60 min or one small fix",
-        "English · 45 min of active practice",
+        "EquiAI · 4 hours 30 minutes",
+        "English · 2 hours of active practice",
         "Present in English · record 3 minutes",
         "PhD preparation · 20 minutes",
+        ...(gym(day) ? ["Gym before dinner · " + gym(day)] : []),
       ],
     ],
     [

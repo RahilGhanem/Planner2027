@@ -76,7 +76,7 @@ export default function Progress({ db, today, open, showFirsts }) {
           photos
         </summary>
         <div className="breakdown">
-          {groups({}, today).map(([tag, title, list], i) => (
+          {groups({}, "").map(([tag, title, list], i) => (
             <div key={tag}>
               <h3>{title}</h3>
               {list.map((item, j) => (
@@ -88,6 +88,7 @@ export default function Progress({ db, today, open, showFirsts }) {
           ))}
           <div>
             <h3>My own rhythm</h3>
+            <p>Gym · {sum((d) => db[d + "d24"])} sessions</p>
             <p>Qiyam · {sum((d) => db["optional" + d + "0"])} nights</p>
             <p>Quran review · {sum((d) => count(d + "review", 2))} checks</p>
             <p>

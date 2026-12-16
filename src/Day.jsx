@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { Store, Checks, Check, Note } from "./Fields";
-import { groups, surahDates, names, prompts, dateOf } from "./model";
+import { gym, groups, surahDates, names, prompts, dateOf } from "./model";
 export function Day({ day, go }) {
   const { db, change } = useContext(Store),
     key = "extra" + day,
@@ -48,6 +48,11 @@ export function Day({ day, go }) {
                 text="Prayer break · exclude from progress"
               />
             </>
+          )}
+          {i === 2 && (
+            <p className="gymPlan">
+              {gym(day) ? "Before dinner · " + gym(day) : "Gym rest day"}
+            </p>
           )}
           {i === 2 && <p>{prompts[(dateOf(day).getDay() + 6) % 7]}</p>}
         </article>

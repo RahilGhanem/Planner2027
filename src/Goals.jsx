@@ -27,13 +27,13 @@ export default function Goals({ day, tab }) {
     return [
       card(
         "English · C2 target by 30 April",
-        "45 minutes a day",
+        "2 hours a day",
         "January · Record a baseline talk and essay. February · Summarize complex arguments. March · Debate and rewrite for precision. April · Take timed C2 practice tests and seek independent feedback. May onward · Maintain through defence practice.",
         tasks(day + "eng", [
-          "10 min · shadow an English lecture",
-          "15 min · read an article and collect five phrases",
-          "15 min · write a 150-word critique",
-          "5 min · correct errors and reuse one phrase",
+          "30 min · shadow an English lecture",
+          "30 min · read an article and collect five phrases",
+          "30 min · write a 150-word critique",
+          "30 min · correct errors and reuse one phrase",
         ]),
         note(day + "english", "What did I correct today?"),
       ),
@@ -50,7 +50,7 @@ export default function Goals({ day, tab }) {
       ),
       card(
         "EquiAI · July graduation",
-        "One measurable step",
+        "4 h 30 min · three 90-minute blocks",
         "January · Audit labels and splits. February · Reproduce baselines. March · Compare models. April · Analyze failures and freeze results. May · Finish thesis and slides. June · Defend. July · Archive code and celebrate.",
         note(day + "fyp", "Question, experiment, result and next step"),
       ),

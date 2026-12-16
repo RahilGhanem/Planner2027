@@ -2,7 +2,7 @@ import { eventLabel } from "./Events";
 
 import { Landscape, Keepsake } from "./Garden";
 import React from "react";
-import { months, label, dateOf, stats } from "./model";
+import { gym, months, label, dateOf, stats } from "./model";
 export default function Calendar({ db, today, open, showFirsts }) {
   const current =
     today < "2027-01-01"
@@ -92,6 +92,7 @@ export default function Calendar({ db, today, open, showFirsts }) {
       <div className={solo ? "months solo" : "months"}>
         {months
           .map((_, idx) => idx)
+          .filter(i => !solo || i === selected)
           .map((i) => {
             const month = months[i];
             return (
@@ -169,6 +170,20 @@ export default function Calendar({ db, today, open, showFirsts }) {
                       </button>
                     )),
                   )}
+                {solo && (
+                  <details>
+                    <summary>Gym schedule · before dinner</summary>
+                    {month.filter(gym).map((d) => (
+                      <button
+                        key={d}
+                        className="agenda gymPlan"
+                        onClick={() => open(d)}
+                      >
+                        {d.slice(-2)} · {gym(d)} {db[d + "d24"] ? "✓" : ""}
+                      </button>
+                    ))}
+                  </details>
+                )}
               </article>
             );
           })}
