@@ -39,3 +39,7 @@ Choose a date to log period days, breaks, missed fasts and notes independently. 
 The entry screen displays one original quote per local calendar date. February 29 shares February 28’s quote outside the planner year. Click a month heading to zoom into that month and see the event list. Charts show 2027 only.
 
 Use Prayers to select a day and explicitly record missed prayers, completed prayers or a break. Unchecked entries default to unlogged. Optional Qiyam is counted separately. My goals covers the June defence and July 2027 graduation.
+
+## Phone edition
+
+Run `npm run build:phone` for the installable static build. Each push to main runs tests and uploads the phone build as the rahil-phone Actions artifact. Hosting is separate. The hosted build uses IndexedDB on each device and does not contact your computer. Install first, then restore a trusted private JSON backup in the installed app. Restore replaces the current phone journal. Clearing site data or uninstalling may erase it. Keep backups off GitHub.
