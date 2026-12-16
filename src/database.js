@@ -1,9 +1,16 @@
-import { createStore, entries } from "idb-keyval";
+import { createStore, entries, update, get } from "idb-keyval";
+export const phone=import.meta.env.MODE==='phone'
+const local=phone?createStore("rahil-diaries-phone","entries"):null
 let revision = 0,
   token,
   queue = Promise.resolve(),
   pending = 0;
 async function request(method, db) {
+  if(phone){
+    if(method==='GET')return (await get("journal",local))||{}
+    await update("journal",old=>method==="PUT"?db:{...old,...db},local)
+    return
+  }
   const result = await fetch("/api/journal", {
     method,
     headers: { "X-Diary-Key": token, "Content-Type": "application/json" },
@@ -16,6 +23,7 @@ async function request(method, db) {
   return data.db;
 }
 export async function load() {
+  if(phone)return request("GET")
   token = localStorage.getItem("rahil-key");
   if (!token) {
     token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>

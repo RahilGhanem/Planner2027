@@ -10,7 +10,7 @@ import { Landscape, Focus } from "./Garden";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Store } from "./Fields";
-import { load, write, backup, restore } from "./database";
+import { phone, load, write, backup, restore } from "./database";
 import { iso, label, stats, dateOf } from "./model";
 import Calendar from "./Calendar";
 import { Day, Quran } from "./Day";
@@ -199,7 +199,7 @@ function App({ initial }) {
           </>
         )}
         <footer>
-          Local SQLite journal · Export before clearing browser data or changing
+          {phone?"On this device only":"Local SQLite journal"} · Export before clearing browser data or changing
           devices.
           <div className="row">
             <button onClick={() => backup(db)}>Export backup</button>
@@ -223,6 +223,13 @@ function App({ initial }) {
     </Store.Provider>
   );
 }
+if(phone&&"serviceWorker" in navigator){
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{
+ document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)reg.update().catch(()=>{})
+ })
+ }).catch(()=>console.warn("Offline mode unavailable"))
+}
 const root = createRoot(document.getElementById("root"));
 const intro = document.getElementById("intro");
 intro.querySelector("p").textContent = "“" + dailyQuote(new Date()) + "”";
@@ -241,7 +248,7 @@ Promise.all([load(), entrance])
   .catch(() =>
     root.render(
       <p>
-        Start the local server with npm start and enable browser storage, then
+        {phone?"Allow storage for this site, then":"Start the local server with npm start and enable browser storage, then"}
         reload.
       </p>,
     ),
