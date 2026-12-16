@@ -1,3 +1,4 @@
+import Cycle from "./Cycle";
 import Prayers from "./Prayers";
 import Trends from "./Trends";
 import Progress from "./Progress";
@@ -85,6 +86,7 @@ function App({ initial }) {
               ["Firsts", 5],
               ["Charts", 8],
               ["Prayers", 9],
+              ["Cycle & Ramadan", 10],
               ["Album", 6],
             ].map(([name, id]) => (
               <button
@@ -106,7 +108,9 @@ function App({ initial }) {
             Some changes could not be saved. Export a backup before closing.
           </p>
         )}
-        {tab === 9 ? (
+        {tab === 10 ? (
+          <Cycle {...{ db, change, today }} />
+        ) : tab === 9 ? (
           <Prayers {...{ db, change, today }} />
         ) : tab === 8 ? (
           <Trends db={db} />
@@ -195,8 +199,8 @@ function App({ initial }) {
           </>
         )}
         <footer>
-          Saved in this browser’s database. Export regularly, especially before
-          changing devices.
+          Local SQLite journal · Export before clearing browser data or changing
+          devices.
           <div className="row">
             <button onClick={() => backup(db)}>Export backup</button>
             <label>
@@ -235,6 +239,11 @@ const entrance = new Promise((resolve) => {
 Promise.all([load(), entrance])
   .then(([initial]) => root.render(<App initial={initial} />))
   .catch(() =>
-    root.render(<p>Enable browser storage and reload to open your journal.</p>),
+    root.render(
+      <p>
+        Start the local server with npm start and enable browser storage, then
+        reload.
+      </p>,
+    ),
   )
   .finally(() => intro.remove());

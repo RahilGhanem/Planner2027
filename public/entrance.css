@@ -96,3 +96,144 @@
     animation: none;
   }
 }
+#intro {
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #477365,
+    #133835 51%,
+    #071e26
+  );
+}
+#intro:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./silk.svg");
+  filter: brightness(2);
+  opacity: 0.42;
+  z-index: -2;
+}
+.medallion {
+  position: relative;
+  width: min(50vw, 34vh, 310px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+#intro .medallion img {
+  width: 78%;
+  margin: 0;
+  animation: riseDiary 1.15s ease-out;
+}
+.medallion:before,
+.medallion:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #ffdd8a99;
+  box-shadow:
+    0 0 45px #f8b55742,
+    inset 0 0 50px #ffdf9b26;
+}
+.medallion:after {
+  inset: 6%;
+  border: 2px dashed #ffda9170;
+  animation: turn 55s linear infinite;
+}
+.lanternSky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.lanternSky i {
+  position: absolute;
+  top: 17%;
+  left: 12%;
+  width: clamp(26px, 5vw, 70px);
+  aspect-ratio: 0.8;
+  border-radius: 46%;
+  background:
+    repeating-linear-gradient(0deg, #7d272832 0 1px, transparent 2px 8px),
+    radial-gradient(#ffe5a4, #db7649 65%, #af4843);
+  box-shadow: 0 0 55px #ffb75166;
+  animation: swingLight 4s ease-in-out infinite alternate;
+  transform-origin: 50% -100%;
+}
+.lanternSky i:before,
+.lanternSky i:after {
+  content: "";
+  position: absolute;
+  left: 49%;
+  bottom: 100%;
+  height: 60vh;
+  border-left: 1px solid #c79765;
+}
+.lanternSky i:after {
+  bottom: auto;
+  top: 100%;
+  height: 45%;
+  border-width: 4px;
+  border-color: #c56946;
+}
+.lanternSky i:nth-child(2) {
+  left: 82%;
+  top: 12%;
+  animation-delay: -2s;
+}
+.lanternSky i:nth-child(3) {
+  left: 22%;
+  top: 6%;
+  scale: 0.55;
+  opacity: 0.65;
+}
+.lanternSky i:nth-child(4) {
+  left: 72%;
+  top: 24%;
+  scale: 0.48;
+  opacity: 0.55;
+}
+.lanternSky i:nth-child(n + 5) {
+  top: 49%;
+  left: 6%;
+  opacity: 0.4;
+  scale: 0.45;
+}
+.lanternSky i:last-child {
+  left: 90%;
+  top: 42%;
+}
+@keyframes swingLight {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes riseDiary {
+  from {
+    transform: translateY(15px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 650px) {
+  .lanternSky i:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro *,
+  #intro *:after {
+    animation: none !important;
+  }
+}

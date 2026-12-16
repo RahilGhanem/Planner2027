@@ -108,6 +108,17 @@ export default function Trends({ db }) {
         ]),
       ],
     ],
+    [
+      "Cycle & Ramadan",
+      [
+        ["Period days", (d) => !!db["cycle:" + d]],
+        ["Missed fasts", (d) => !!db["fast:" + d]],
+        [
+          "Made-up fasts",
+          (d) => records.some(([k, v]) => k.startsWith("qada:") && v === d),
+        ],
+      ],
+    ],
     ...periodic.map(([title, key, list]) => [
       title,
       list.map((name, i) => [name, null, key + i]),
@@ -132,14 +143,55 @@ export default function Trends({ db }) {
         ).length,
   );
   const peak = Math.max(1, ...values);
+  const [focus, choose] = useState(null);
+  const points = values.map((v, i) => [38 + i * 64, 261 - (216 * v) / peak]);
+  const path = points
+    .map(([x, y], i) =>
+      i
+        ? "C" +
+          (x - 32) +
+          " " +
+          points[i - 1][1] +
+          " " +
+          (x - 32) +
+          " " +
+          y +
+          " " +
+          x +
+          " " +
+          y
+        : "M" + x + " " + y,
+    )
+    .join(" ");
+  const best = values.indexOf(Math.max(...values));
+  const names = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
   return (
     <div className="trend">
+      <div className="jade">
+        <small>2027 · My year in bloom</small>
+        <h1>Progress diary</h1>
+        <div className="highlights">
+          <span>
+            Year total <strong>{values.reduce((a, b) => a + b, 0)}</strong>
+          </span>
+          <span>
+            Highest month <strong>{values[best] ? names[best] : "—"}</strong>
+          </span>
+          <span>
+            {names[focus ?? best]} <strong>{values[focus ?? best]}</strong>
+          </span>
+        </div>
+      </div>
       <div className="row">
-        <h2>2027 · Monthly progress</h2>{" "}
+        <h2>Monthly rhythm</h2>{" "}
         <select
           value={title}
           aria-label="Chart metric"
-          onChange={(e) => set(e.target.value)}
+          onChange={(e) => {
+            choose(null);
+            set(e.target.value);
+          }}
         >
           {options.map(([group, items]) => (
             <optgroup label={group} key={group}>
@@ -169,14 +221,20 @@ export default function Trends({ db }) {
               strokeDasharray="4 4"
             />
           ))}
-          <polyline
-            points={values
-              .map((v, i) => 38 + i * 64 + "," + (261 - (216 * v) / peak))
-              .join(" ")}
-            fill="none"
-            stroke="#277465"
+          <defs>
+            <linearGradient id="area" x2="0" y2="1">
+              <stop stopColor="#51a895" stopOpacity=".52" />
+              <stop offset="1" stopColor="#51a895" stopOpacity=".03" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#area)" d={path + " L742 261 L38 261 Z"} />
+          <path
+            key={title}
+            className="trace"
+            d={path}
+            stroke="#247669"
             strokeWidth="4"
-            strokeLinejoin="round"
+            fill="none"
           />
           {values.map((v, i) => (
             <g
@@ -187,13 +245,23 @@ export default function Trends({ db }) {
             >
               <circle
                 cy={261 - (216 * v) / peak}
-                r="6"
+                r={focus === i ? 10 : 6}
                 fill="#b45459"
                 stroke="white"
                 strokeWidth="2"
               />
               <text y={244 - (216 * v) / peak}>{v}</text>
-              <text y="295">
+              <rect
+                x="-30"
+                y="0"
+                height="310"
+                width="60"
+                fill="transparent"
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => choose(i)}
+                onClick={() => choose(i)}
+              />
+              <text pointerEvents="none" y="295">
                 {
                   "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[
                     i
@@ -203,6 +271,14 @@ export default function Trends({ db }) {
             </g>
           ))}
         </svg>
+      </div>
+      <div className="monthStrip">
+        {values.map((v, i) => (
+          <button key={i} aria-pressed={focus === i} onClick={() => choose(i)}>
+            {names[i]}
+            <strong>{v}</strong>
+          </button>
+        ))}
       </div>
     </div>
   );

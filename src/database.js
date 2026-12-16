@@ -1,9 +1,49 @@
-import { createStore, entries, setMany, delMany } from "idb-keyval";
-const store = createStore("rahil-2027", "journal");
-export async function load() {
-  return Object.fromEntries(await entries(store));
+import { createStore, entries } from "idb-keyval";
+let revision = 0,
+  token,
+  queue = Promise.resolve(),
+  pending = 0;
+async function request(method, db) {
+  const result = await fetch("/api/journal", {
+    method,
+    headers: { "X-Diary-Key": token, "Content-Type": "application/json" },
+    body: db ? JSON.stringify({ revision, db }) : undefined,
+  });
+  if (!result.ok) throw Error("Journal unavailable");
+  const data = await result.json();
+  if (!Number.isInteger(data.revision)) throw Error();
+  revision = data.revision;
+  return data.db;
 }
-export const write = (patch) => setMany(Object.entries(patch), store);
+export async function load() {
+  token = localStorage.getItem("rahil-key");
+  if (!token) {
+    token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
+      v.toString(16).padStart(2, "0"),
+    ).join("");
+    localStorage.setItem("rahil-key", token);
+  }
+  const db = await request("GET");
+  if (!revision) {
+    const old = Object.fromEntries(
+      await entries(createStore("rahil-2027", "journal")),
+    );
+    await request("PUT", old);
+    return old;
+  }
+  return db;
+}
+window.addEventListener("beforeunload", (e) => {
+  if (pending) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+});
+export function write(patch, method = "PATCH") {
+  pending++;
+  queue = queue.then(() => request(method, patch)).finally(() => pending--);
+  return queue;
+}
 export async function restore(file, current) {
   const { planner, db } = JSON.parse(await file.text());
   if (planner !== 1 || !db || db.constructor !== Object) throw Error();
@@ -63,11 +103,7 @@ export async function restore(file, current) {
     } else if (!["string", "boolean"].includes(typeof v)) throw Error();
   }
   if (!confirm("Replace your journal with this backup?")) return;
-  await write(db);
-  await delMany(
-    Object.keys(current).filter((k) => !Object.hasOwn(db, k)),
-    store,
-  );
+  await write(db, "PUT");
   location.reload();
 }
 export function backup(db) {

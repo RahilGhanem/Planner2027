@@ -4,16 +4,16 @@ A personal React and Vite journal. The first screen is the whole year, with Mond
 
 ## Run locally
 
-Install Node.js 22.12+ or 24, then run these commands in a terminal.
+Install Node.js 24 or newer, then run these commands in a terminal.
 
 ```sh
 git clone https://github.com/RahilGhanem/Planner2027.git
 cd Planner2027
 npm ci
-npm run dev
+npm start
 ```
 
-Open the local URL printed by Vite. Use the same URL and port each time to access your saved data. Run `npm test` for model checks and `npm run build` for a static build in dist. Use `npm run preview` to preview it on a separate origin.
+Open the local URL printed by Vite. Use the same URL and port each time to access your saved data. Use http://localhost:5173. Run `npm test` for model and backend checks. For development use `npm run dev` instead of `npm start`. Both serve a local Node.js API. A static-only host cannot run this version.
 
 ## Using the planner
 
@@ -26,10 +26,14 @@ Open the local URL printed by Vite. Use the same URL and port each time to acces
 
 ## Personal data
 
-IndexedDB database rahil-2027, object store journal, holds the checks, notes and photo album on this browser profile and origin. No login, server upload or cross-device sync. Local data is unencrypted. Anyone using this browser profile can open the journal. Photos are resized to at most 1400 pixels on the long edge and saved as JPEG. Keep originals separately. Large albums may slow down saves or reach browser limits.
+The local Node server stores the journal, including compressed photos, in SQLite at `~/.rahil-diaries/diary.sqlite` outside the repository. A browser key stored in localStorage selects your journal. No cloud sync or account recovery. Anyone using this browser profile can read the journal. The file and backups are unencrypted. Keep the computer and its backups private. Do not expose the server on a network.
 
-Export a private JSON backup regularly and before changing browsers, addresses or devices. Restore replaces your current entries. To migrate from the standalone version, export there and restore here. Never commit personal backups. Clearing browser data can erase your journal.
+On first launch at the same browser origin, the app imports the existing IndexedDB journal and leaves that older copy in place. Changing origin, clearing browser data or using another profile can lose the key and open a different journal. Export JSON before switching. Restore replaces the current journal. Keep original photos separately. Requests including migrations and restores are limited to 128 MiB. If a stale tab reports a failed save, export its changes before reloading. Use one editing tab.
 
+## Cycle & Ramadan
+
+Choose a date to log period days, breaks, missed fasts and notes independently. The make-up ledger spans years. Assign one later date to each completed make-up fast. Annual charts use the calendar month of the missed or completed fast.
+ 
 ## Rahil Diaries
 
 The entry screen displays one original quote per local calendar date. February 29 shares February 28’s quote outside the planner year. Click a month heading to zoom into that month and see the event list. Charts show 2027 only.

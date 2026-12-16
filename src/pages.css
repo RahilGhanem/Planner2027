@@ -141,3 +141,134 @@ main .monthHead {
   background: #e2eee4;
   color: #214e44;
 }
+.jade {
+  background:
+    linear-gradient(95deg, #103833 10%, #17433ddb 59%, #15383633),
+    url("/garden.svg") right center/auto 100% no-repeat,
+    #164940;
+  color: #fff7db;
+  padding: 30px;
+  border-radius: 22px;
+  outline: 1px solid #efd59366;
+  outline-offset: -8px;
+  margin-bottom: 22px;
+}
+.jade small {
+  color: #ffdb9d;
+}
+.jade h1 {
+  font-size: clamp(32px, 5vw, 56px);
+}
+.cycle .dates button {
+  min-height: 44px;
+}
+.cycle .dates button:disabled {
+  opacity: 0.32;
+}
+.cycle .dates .period {
+  background: #f1bdc3;
+  color: #6e223b;
+  border-radius: 50%;
+}
+.cycle .dates button[aria-pressed="true"] {
+  outline: 2px solid #256b5e;
+}
+.cycle sup {
+  color: #85432d;
+}
+.ledger {
+  margin-top: 18px;
+}
+.balances,
+.highlights {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.balances div {
+  flex: 1;
+  padding: 16px;
+  background: #fce5dc;
+  border-radius: 14px;
+}
+.balances div:nth-child(2) {
+  background: #dceee1;
+}
+.balances div:last-child {
+  background: #f9eac4;
+}
+.balances strong,
+.highlights strong {
+  display: block;
+  font: 34px Georgia;
+}
+.highlights span {
+  min-width: 90px;
+  padding-right: 15px;
+}
+main > .trend {
+  padding: 14px;
+}
+.trend > .row {
+  padding: 10px;
+}
+.monthStrip {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+.monthStrip strong {
+  display: block;
+  font: 20px Georgia;
+  margin-top: 6px;
+}
+.monthStrip button {
+  padding: 9px 2px;
+}
+.monthStrip button[aria-pressed="true"] {
+  background: #235b52;
+  color: white;
+}
+.trace {
+  stroke-dasharray: 4000;
+  animation: ink 1.8s ease-out;
+}
+@keyframes ink {
+  from {
+    stroke-dashoffset: 4000;
+  }
+}
+@media (max-width: 850px) {
+  .monthStrip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .highlights {
+    gap: 8px;
+  }
+  .highlights span {
+    min-width: 0;
+    padding: 0;
+  }
+  .jade {
+    padding: 22px;
+    background-size:
+      100%,
+      auto 110px;
+    background-position:
+      center,
+      right top;
+  }
+  .cycle article {
+    padding: 12px;
+  }
+  .cycle .dates button {
+    min-height: 34px;
+  }
+  .balances {
+    gap: 5px;
+  }
+  .balances div {
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+}
